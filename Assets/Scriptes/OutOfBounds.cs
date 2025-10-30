@@ -6,8 +6,8 @@ public class OutOfBounds : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        y = Camera.main.orthographicSize;
-        x = Camera.main.aspect*y;
+        y = 99999f;
+        x = 99999f;
     }
 
     void Update()
