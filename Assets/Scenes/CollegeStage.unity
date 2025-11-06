@@ -22934,6 +22934,7 @@ GameObject:
   - component: {fileID: 512574221}
   - component: {fileID: 512574220}
   - component: {fileID: 512574223}
+  - component: {fileID: 512574224}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -23003,7 +23004,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: -3097761838395188822, guid: a5e44d423bba1467f90a9551761f6c13, type: 3}
+  m_Sprite: {fileID: 4723107735738678597, guid: aa10ea11b7de347ca83a6f025c2e3762, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -23106,6 +23107,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56cdb8dae465c3843966db64edee2c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
+--- !u!95 &512574224
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 512574217}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c717929e8485247ef8a04f00fffd9dc9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
