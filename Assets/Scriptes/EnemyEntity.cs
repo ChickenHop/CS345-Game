@@ -8,10 +8,6 @@ public class EnemyEntity : Entity
     [SerializeField] private float chaseDist, roamDist, shootDist;
     OutOfBounds outOfBounds;
 
-    [SerializeField] public float attackCooldown = 1.0f;
-    [SerializeField] public int attackDamage = 1;       
-    private float lastAttackTime = -Mathf.Infinity;    
-
     State currentState;
     protected override void CustomStart()
     {
@@ -63,36 +59,4 @@ public class EnemyEntity : Entity
         }
         transform.up += ((Vector3)moveDirection - transform.up) / 5;
     }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.collider.CompareTag("Player"))
-        {
-            TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
-        }
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.collider.CompareTag("Player"))
-        {
-            TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
-        }
-    }
-
-    private void TryAttackPlayer(PlayerEntity player)
-    {
-        if (player != null && Time.time - lastAttackTime >= attackCooldown)
-        {
-            player.TakeDamage(attackDamage);
-            lastAttackTime = Time.time;
-        }
-    }
-    protected override void Die()
-    {
-        EnemyDrop drop = GetComponent<EnemyDrop>();
-        if (drop != null) drop.TryDropItem();
-        Destroy(gameObject);
-    }
-
 }

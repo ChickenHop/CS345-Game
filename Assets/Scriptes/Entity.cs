@@ -6,7 +6,7 @@ public abstract class Entity : MonoBehaviour
     protected SpriteRenderer spriteRenderer;
     public int health;
     [SerializeField] protected float friction;
-    [SerializeField] public float moveSpeed;
+    [SerializeField] protected float moveSpeed;
     protected Vector2 moveDirection;
     public string opponentTag;
     
@@ -19,18 +19,4 @@ public abstract class Entity : MonoBehaviour
     abstract protected void CustomStart();
     abstract protected void Move();
     void FixedUpdate() { Move(); }
-
-    public virtual void TakeDamage(int amount)
-    {
-        health -= amount;
-        if (health <= 0)
-        {
-            Die();
-        }
-    }
-
-    protected virtual void Die()
-    {
-        Destroy(gameObject);
-    }
 }
