@@ -47,6 +47,7 @@ public class EnemyEntity : Entity
         if (player != null && Time.time - lastAttackTime >= attackCooldown)
         {
             player.TakeDamage(attackDamage);
+            player.UpdateHealthBar();
             lastAttackTime = Time.time;
         }
     }

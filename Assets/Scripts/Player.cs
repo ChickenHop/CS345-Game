@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+
 public class PlayerEntity : Entity
 {
     private float defaultHealth;
@@ -8,6 +10,7 @@ public class PlayerEntity : Entity
     [SerializeField] public int attackDamage = 1;
     [SerializeField] public SpriteRenderer sprite;
     private float lastAttackTime = -Mathf.Infinity;
+    [SerializeField] private Image healthBar;
     void Awake()
     {
         if (Instance == null)
@@ -70,6 +73,11 @@ public class PlayerEntity : Entity
         {
             TryAttackPlayer(collision.collider.GetComponent<EnemyEntity>());
         }
+    }
+
+    public void UpdateHealthBar()
+    {
+        healthBar.fillAmount = health / defaultHealth;
     }
 
     private void TryAttackPlayer(EnemyEntity Enemy)

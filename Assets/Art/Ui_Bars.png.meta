@@ -5,15 +5,6 @@ TextureImporter:
   - first:
       213: -7978366866949431264
     second: Ui_Bars_0
-  - first:
-      213: -3169576997265632280
-    second: Ui_Bars_1
-  - first:
-      213: -75251103559269284
-    second: Ui_Bars_2
-  - first:
-      213: 5873391571269864788
-    second: Ui_Bars_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,9 +119,9 @@ TextureImporter:
         x: 0
         y: 0
         width: 34
-        height: 10
+        height: 6
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -150,17 +141,17 @@ TextureImporter:
         x: 34
         y: 0
         width: 34
-        height: 10
+        height: 6
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8e39bbd93866304d0800000000000000
-      internalID: -3169576997265632280
+      spriteID: a1583020a546a46db94c55c423e66864
+      internalID: 862411749
       vertices: []
       indices: 
       edges: []
@@ -169,20 +160,20 @@ TextureImporter:
       name: Ui_Bars_2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 1
-        width: 32
-        height: 8
+        x: 68
+        y: 0
+        width: 34
+        height: 6
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c54c46f1587a4fef0800000000000000
-      internalID: -75251103559269284
+      spriteID: 5ca1bbf6fb4cc4204bedc1b062bfa5b2
+      internalID: 610023500
       vertices: []
       indices: 
       edges: []
@@ -191,20 +182,20 @@ TextureImporter:
       name: Ui_Bars_3
       rect:
         serializedVersion: 2
-        x: 103
-        y: 1
-        width: 32
-        height: 8
+        x: 102
+        y: 0
+        width: 34
+        height: 6
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 45d4058f38a728150800000000000000
-      internalID: 5873391571269864788
+      spriteID: 1338cb6a1c3d24c12b6699bdaaf16dee
+      internalID: -700138228
       vertices: []
       indices: 
       edges: []
@@ -213,7 +204,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7121f360bec17483e8c8dcf264737c32
     internalID: 0
     vertices: []
     indices: 
@@ -221,12 +212,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":34.0,"y":6.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Ui_Bars_0: -7978366866949431264
-      Ui_Bars_1: -3169576997265632280
-      Ui_Bars_2: -75251103559269284
-      Ui_Bars_3: 5873391571269864788
+      Ui_Bars_1: 862411749
+      Ui_Bars_2: 610023500
+      Ui_Bars_3: -700138228
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
