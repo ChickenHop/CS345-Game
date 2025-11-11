@@ -11,10 +11,9 @@ GameObject:
   - component: {fileID: 8050299454431859889}
   - component: {fileID: 392675758079023089}
   - component: {fileID: 2175301999112169165}
+  - component: {fileID: 4564321629846542297}
   - component: {fileID: 9080835208365117125}
   - component: {fileID: 4777404496998988654}
-  - component: {fileID: 6192776695880062277}
-  - component: {fileID: 4564321629846542297}
   - component: {fileID: 3982271533345267916}
   m_Layer: 0
   m_Name: Enemy 1
@@ -118,6 +117,26 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4564321629846542297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031817361120595713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5cf459b490709546a40778d1f35e137, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyEntity
+  health: 3
+  friction: 0.15
+  moveSpeed: 2
+  opponentTag: Player
+  attackCooldown: 1
+  attackDamage: 1
+  animator: {fileID: 2175301999112169165}
+  coll: {fileID: 9080835208365117125}
 --- !u!61 &9080835208365117125
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -172,7 +191,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2031817361120595713}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -191,39 +210,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &6192776695880062277
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2031817361120595713}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56cdb8dae465c3843966db64edee2c0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
---- !u!114 &4564321629846542297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2031817361120595713}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5cf459b490709546a40778d1f35e137, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyEntity
-  health: 3
-  friction: 0.15
-  moveSpeed: 6
-  opponentTag: Player
-  chaseDist: 10
-  roamDist: 20
-  shootDist: 15
-  attackCooldown: 1
-  attackDamage: 1
 --- !u!114 &3982271533345267916
 MonoBehaviour:
   m_ObjectHideFlags: 0

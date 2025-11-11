@@ -4,64 +4,26 @@ using UnityEngine;
 public class EnemyEntity : Entity
 {
     Vector3 targetPosition;
-    private enum State { Roam, Chase};
-    [SerializeField] private float chaseDist, roamDist, shootDist;
-    OutOfBounds outOfBounds;
-
+    
+  
     [SerializeField] public float attackCooldown = 1.0f;
     [SerializeField] public int attackDamage = 1;       
     private float lastAttackTime = -Mathf.Infinity;    
+    [SerializeField] private Animator animator;
+    [SerializeField] private Collider2D coll;
 
-    State currentState;
     protected override void CustomStart()
     {
-        outOfBounds = GetComponent<OutOfBounds>();
-        currentState = State.Roam;
-        targetPosition = (Vector2)transform.position
-       + new Vector2(Random.Range(-roamDist, roamDist), Random.Range(-roamDist, roamDist));
+       
     }
     void Update()
     {
-        if (currentState == State.Roam){
-            if (outOfBounds.getDistance(transform.position, targetPosition) < 1f)
-            {
-                targetPosition = (Vector2)transform.position + new
-               Vector2(Random.Range(-roamDist, roamDist), Random.Range(-roamDist, roamDist));
-            }
-            if (outOfBounds.getDistance(transform.position, PlayerEntity.Instance.transform.position) < chaseDist)
-            {
-                currentState = State.Chase;
-            }
-        }else if (currentState == State.Chase)
-        {
-            targetPosition = PlayerEntity.Instance.transform.position;
-            if (outOfBounds.getDistance(transform.position, PlayerEntity.Instance.transform.position) > chaseDist * 1.2f)
-            {
-                currentState = State.Roam;
-            }
-        }
-        else
-        {
-            targetPosition = PlayerEntity.Instance.transform.position;
-            if (outOfBounds.getDistance(transform.position, PlayerEntity.Instance.transform.position) > shootDist)
-            {
-                currentState = State.Chase;
-            }
-            
-        }
-        targetPosition = outOfBounds.getCoords(targetPosition);
-        moveDirection = -outOfBounds.getDirection(transform.position, targetPosition).normalized;
     }
+
     protected override void Move()
     {
-        if (moveDirection.magnitude > 0) {
-            rigidBody.linearVelocity = moveDirection * moveSpeed;
-        }
-        else
-        {
-            rigidBody.linearVelocity -= rigidBody.linearVelocity * friction;
-        }
-        transform.up += ((Vector3)moveDirection - transform.up) / 5;
+        transform.position = Vector2.MoveTowards(transform.position, PlayerEntity.Instance.transform.position, moveSpeed * Time.deltaTime);
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -89,6 +51,13 @@ public class EnemyEntity : Entity
         }
     }
     protected override void Die()
+    {
+        coll.enabled = false;
+        animator.SetTrigger("die");
+    }
+    
+    //This Function is called after the death animation is played
+    public void OnEnemyDeath()
     {
         EnemyDrop drop = GetComponent<EnemyDrop>();
         if (drop != null) drop.TryDropItem();

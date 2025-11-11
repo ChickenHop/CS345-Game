@@ -6,6 +6,7 @@ public class PlayerEntity : Entity
     public Animator animator;
     [SerializeField] public float attackCooldown = 1.0f;
     [SerializeField] public int attackDamage = 1;
+    [SerializeField] public SpriteRenderer sprite;
     private float lastAttackTime = -Mathf.Infinity;
     void Awake()
     {
@@ -33,17 +34,27 @@ public class PlayerEntity : Entity
     {
         if (moveDirection.magnitude > 0)
         {
+            if (moveDirection.x > 0)
+            {
+                sprite.flipX = false; // Face right (original orientation)
+            }
+            else if (moveDirection.x < 0)
+            {
+                sprite.flipX = true; // Face left (flipped)
+            }
+            animator.SetTrigger("run");
             rigidBody.linearVelocity = moveDirection * moveSpeed;
         }
         else
         {
+            animator.SetTrigger("idle");
             rigidBody.linearVelocity -= rigidBody.linearVelocity * friction;
         }
     }
     void Update()
     {
         moveDirection = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")).normalized;
-        }
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
