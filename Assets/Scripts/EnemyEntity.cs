@@ -6,7 +6,7 @@ public class EnemyEntity : Entity
     Vector3 targetPosition;
     
   
-    [SerializeField] public float attackCooldown = 1.0f;
+    [SerializeField] public float attackCooldown = 0.5f;
     [SerializeField] public int attackDamage = 1;       
     private float lastAttackTime = -Mathf.Infinity;    
     [SerializeField] private Animator animator;
