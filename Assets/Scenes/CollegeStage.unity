@@ -23017,6 +23017,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   currentWeapons: []
+  weaponImages:
+  - {fileID: 785742621}
+  - {fileID: 1963782303}
+  - {fileID: 2093013439}
+  - {fileID: 1661731879}
   expForLevelUp: 100
   currentLevel: 1
   currentEXP: 0

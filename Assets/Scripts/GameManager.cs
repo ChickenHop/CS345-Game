@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     public GameObject[] currentWeapons;
+    public Image[] weaponImages;
     public float expForLevelUp = 10f;
     public int currentLevel = 1;
     public float currentEXP = 0;
