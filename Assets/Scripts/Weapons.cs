@@ -8,16 +8,26 @@ public abstract class Weapons : MonoBehaviour
     public float duration;
     public float speed;
     public float cooldown;
-    float currentCooldown;
+    private bool canShoot;
     public float knockback;
+    private AudioSource audioSource;
+    public AudioClip audioClip;
 
     void Start()
     {
-        currentCooldown = cooldown;
+        audioSource = gameObject.AddComponent<AudioSource>();
     }
     
-    protected IEnumerator startCountdown(){
-        yield return new WaitForSeconds(duration);
-        Destroy(this.gameObject);
-    }
+    // IEnumerator Shoot()
+    // {
+    //     // RaycastHit hit;
+    //     // IDamagable target = hit.transform.GetComponent<IDamagable>();
+    //     // if(target != null){
+    //     //     target.TakeDamage(damage);
+    //     // }
+    //     canShoot = false;
+    //     //yield return new WaitForSeconds(fireCooldown);
+    //     canShoot = true;
+    //     audioSource.PlayOneShot(audioClip, 0.2f);
+    // }
 }
