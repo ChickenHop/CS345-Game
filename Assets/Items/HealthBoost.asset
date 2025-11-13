@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatBoostItem
   itemName: Health Boost
   icon: {fileID: -759827574620835855, guid: 0e9bbd13bcf09ac4c860ba0c03699c86, type: 3}
-  speedMultiplier: 4
+  speedMultiplier: 1
   healthMultiplier: 1.1

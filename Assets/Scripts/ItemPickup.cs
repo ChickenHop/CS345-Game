@@ -11,9 +11,10 @@ public class ItemPickup : MonoBehaviour
             PlayerEntity player = other.GetComponent<PlayerEntity>();
             if (player != null)
             {
-                InventorySystem.Instance.AddItem(itemData);
                 itemData.ApplyEffect(player);
                 Destroy(gameObject);
+                InventorySystem.Instance.AddItem(itemData);
+
             }
         }
     }
