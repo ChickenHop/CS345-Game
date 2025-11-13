@@ -7,6 +7,7 @@
     <list default="true" id="55373942-ee83-496b-98dd-e6c5d5c133b4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +112,8 @@
       <workItem from="1761922161953" duration="29000" />
       <workItem from="1761926137262" duration="1317000" />
       <workItem from="1762890741541" duration="2555000" />
-      <workItem from="1762897912979" duration="2456000" />
+      <workItem from="1762897912979" duration="2976000" />
+      <workItem from="1763070171674" duration="163000" />
     </task>
     <servers />
   </component>
