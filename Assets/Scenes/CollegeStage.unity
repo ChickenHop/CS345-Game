@@ -23080,7 +23080,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 930ce9967e5014ec29c38a426bc1a227, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  currentWeapons: []
+  currentWeapons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   weaponImages:
   - {fileID: 785742621}
   - {fileID: 1963782303}
