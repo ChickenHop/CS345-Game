@@ -23859,6 +23859,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1008208413}
   - component: {fileID: 1008208416}
+  - component: {fileID: 1008208417}
   - component: {fileID: 1008208415}
   - component: {fileID: 1008208414}
   m_Layer: 5
@@ -24001,6 +24002,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008208412}
   m_CullTransparentMesh: 1
+--- !u!114 &1008208417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008208412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: addb6464ad9b843ebabcfc0b5f6e5f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  timelimit: 300
+  timer: {fileID: 1008208415}
 --- !u!1 &1050135118
 GameObject:
   m_ObjectHideFlags: 0

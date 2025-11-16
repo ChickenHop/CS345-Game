@@ -11,8 +11,17 @@ public class GameManager : MonoBehaviour
     public int currentLevel = 1;
     public float currentEXP = 0;
     public float increaseExpForLevelUp = .10f;
-
+    public static GameManager instance;
     [SerializeField] private Image expBar;
+    public bool isPaused = false;
+    
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,6 +32,20 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    [ContextMenu("Pause")]
+    public void Pause()
+    {
+        isPaused = true;
+        Time.timeScale = 0;
+        Cursor.lockState = CursorLockMode.None;
+    }
+    [ContextMenu("Resume")]
+    public void Resume(){
+        isPaused = false;
+        Time.timeScale = 1;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     public void addExp(float amount)
