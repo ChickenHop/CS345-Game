@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Calculator : Weapons
+public class Calculator : WeaponsController
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
