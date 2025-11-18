@@ -14,7 +14,8 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     [SerializeField] private Image expBar;
     public bool isPaused = false;
-    
+    public WeaponUIScript weaponUIScript;
+    [SerializeField] private GameObject[] weaponPool;
     void Awake()
     {
         if (instance == null)
@@ -77,5 +78,11 @@ public class GameManager : MonoBehaviour
     public void UpdateExpBar()
     {
         expBar.fillAmount = currentEXP / expForLevelUp;
+    }
+
+    private void ChooseStarter()
+    {
+        weaponUIScript.enabled = true;
+        
     }
 }
