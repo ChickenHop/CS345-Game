@@ -23460,7 +23460,7 @@ Transform:
   m_GameObject: {fileID: 305805315}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23484,7 +23484,6 @@ MonoBehaviour:
   cooldownDuration: 3
   pierce: 0
   description: 
-  projectile: {fileID: 0}
 --- !u!1 &351093709
 GameObject:
   m_ObjectHideFlags: 0
@@ -24565,7 +24564,7 @@ Transform:
   m_GameObject: {fileID: 898795708}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24589,7 +24588,6 @@ MonoBehaviour:
   cooldownDuration: 4
   pierce: 0
   description: 
-  projectile: {fileID: 0}
 --- !u!1 &899766014
 GameObject:
   m_ObjectHideFlags: 0
@@ -25077,7 +25075,7 @@ Transform:
   m_GameObject: {fileID: 1113100460}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25101,7 +25099,6 @@ MonoBehaviour:
   cooldownDuration: 5
   pierce: 0
   description: 
-  projectile: {fileID: 0}
 --- !u!1 &1127342335
 GameObject:
   m_ObjectHideFlags: 0
@@ -25288,7 +25285,6 @@ MonoBehaviour:
   cooldownDuration: 2
   pierce: 0
   description: 
-  projectile: {fileID: 0}
 --- !u!1 &1486317112
 GameObject:
   m_ObjectHideFlags: 0

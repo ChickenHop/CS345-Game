@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class DroneController : WeaponsController
 {
-    public ProjectileBehavior projectile;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
