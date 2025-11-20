@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5922206492380584042}
   - component: {fileID: 5328888000023635707}
   - component: {fileID: 3240829425260148940}
+  - component: {fileID: 3470296890459792434}
   m_Layer: 0
   m_Name: Book
   m_TagString: Untagged
@@ -165,3 +166,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &3470296890459792434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4134068551273362361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2d3efea5c01340718674829926ac830, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileBehavior
+  collider: {fileID: 5328888000023635707}
+  destroyAfterSeconds: 3

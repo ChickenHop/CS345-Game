@@ -6,7 +6,7 @@ using UnityEngine.Timeline;
 public abstract class WeaponsController : MonoBehaviour
 {
     public GameObject prefab;
-    public float damage;
+    public int damage;
     public float speed;
     public float cooldownDuration;
     private float currentCooldown;
@@ -17,6 +17,11 @@ public abstract class WeaponsController : MonoBehaviour
     protected virtual void Start()
     {
         currentCooldown = cooldownDuration;
+    }
+    protected void SpawnObject()
+    {
+        GameObject spawnedObj = Instantiate(prefab, transform.position, transform.rotation);
+        spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage);
     }
 
     // Update is called once per frame
