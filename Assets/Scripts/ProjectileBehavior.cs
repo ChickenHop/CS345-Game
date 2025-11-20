@@ -4,6 +4,7 @@ public class ProjectileBehavior : MonoBehaviour
 {
     protected Vector3 direction;
     public float destroyAfterSeconds;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
