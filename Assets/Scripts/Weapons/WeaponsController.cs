@@ -12,6 +12,7 @@ public abstract class WeaponsController : MonoBehaviour
     private float currentCooldown;
     public int pierce;
     public String description;
+    public int amount;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
@@ -21,11 +22,11 @@ public abstract class WeaponsController : MonoBehaviour
     protected void SpawnObject()
     {
         GameObject spawnedObj = Instantiate(prefab, transform.position, transform.rotation);
-        spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage);
+        spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage,pierce,speed);
     }
 
     // Update is called once per frame
-    protected virtual void Update()
+    protected virtual void FixedUpdate()
     {
         currentCooldown -= Time.deltaTime;
         if (currentCooldown <= 0f)
@@ -37,5 +38,11 @@ public abstract class WeaponsController : MonoBehaviour
     protected virtual void Attack()
     {
         currentCooldown = cooldownDuration;
+    }
+
+    protected IEnumerator delay(float i)
+    {
+        WaitForSeconds delay = new WaitForSeconds(i);
+        yield return delay;
     }
 }

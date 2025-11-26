@@ -304,7 +304,7 @@ MonoBehaviour:
   - {fileID: 2031817361120595713, guid: 78eb729a48dbdde4394fe3f004755281, type: 3}
   spawnRadius: 12
   initialSpawnInterval: 2
-  enemiesPerWave: 1
+  enemiesPerWave: 3
   spawnAcceleration: 0.95
   difficultyIncreaseInterval: 30
   maxEnemies: 300
@@ -23450,7 +23450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &305805316
 Transform:
   m_ObjectHideFlags: 0
@@ -23484,6 +23484,7 @@ MonoBehaviour:
   cooldownDuration: 3
   pierce: 0
   description: 
+  amount: 0
 --- !u!1 &351093709
 GameObject:
   m_ObjectHideFlags: 0
@@ -24554,7 +24555,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &898795709
 Transform:
   m_ObjectHideFlags: 0
@@ -24584,10 +24585,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
   prefab: {fileID: 7556387646221544268, guid: 7c6b392beb4e24d7bbcdf6ebdace57ca, type: 3}
   damage: 1000
-  speed: 0
-  cooldownDuration: 4
-  pierce: 0
+  speed: 4
+  cooldownDuration: 2
+  pierce: 1
   description: 
+  amount: 1
 --- !u!1 &899766014
 GameObject:
   m_ObjectHideFlags: 0
@@ -25065,7 +25067,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1113100461
 Transform:
   m_ObjectHideFlags: 0
@@ -25099,6 +25101,7 @@ MonoBehaviour:
   cooldownDuration: 5
   pierce: 0
   description: 
+  amount: 0
 --- !u!1 &1127342335
 GameObject:
   m_ObjectHideFlags: 0
@@ -25251,7 +25254,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1307603604
 Transform:
   m_ObjectHideFlags: 0
@@ -25281,10 +25284,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BookController
   prefab: {fileID: 4134068551273362361, guid: 605a9d39dba39485987469c4b3539f02, type: 3}
   damage: 100
-  speed: 0
+  speed: 1
   cooldownDuration: 2
-  pierce: 0
+  pierce: 3
   description: 
+  amount: 1
 --- !u!1 &1486317112
 GameObject:
   m_ObjectHideFlags: 0

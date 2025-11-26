@@ -11,6 +11,10 @@ public class DroneController : WeaponsController
     protected override void Attack()
     {
         base.Attack();
-        SpawnObject();
+        for (int i=0; i < amount; i++)
+        {
+            SpawnObject();
+            delay((0.1f));
+        }
     }
 }

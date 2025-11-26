@@ -11,6 +11,7 @@ public class EnemyEntity : Entity
     private float lastAttackTime = -Mathf.Infinity;    
     [SerializeField] private Animator animator;
     [SerializeField] private Collider2D coll;
+    public bool tagged = false;
 
     protected override void CustomStart()
     {
@@ -54,6 +55,7 @@ public class EnemyEntity : Entity
     protected override void Die()
     {
         coll.enabled = false;
+        
         animator.SetTrigger("die");
     }
     
