@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class ProjectileBehavior : MonoBehaviour
 {
-    protected Vector3 direction;
     public int damage;
     public int pierce;
     public int enemiesHit = 0;
@@ -18,11 +17,12 @@ public class ProjectileBehavior : MonoBehaviour
     
     protected virtual void Start()
     {
+        Debug.Log("ProjectileBehavior Start");
         Destroy(gameObject, destroyAfterSeconds);
     }
     
 
-    void OnTriggerEnter2D(Collider2D other)
+    protected void OnTriggerEnter2D(Collider2D other)
     {
         if (enemiesHit < pierce && other.CompareTag("Enemy"))
         {

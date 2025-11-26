@@ -13,6 +13,7 @@ public abstract class WeaponsController : MonoBehaviour
     public int pierce;
     public String description;
     public int amount;
+    [SerializeField] protected bool attacking = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
@@ -26,9 +27,13 @@ public abstract class WeaponsController : MonoBehaviour
     }
 
     // Update is called once per frame
-    protected virtual void FixedUpdate()
+    protected void FixedUpdate()
     {
-        currentCooldown -= Time.deltaTime;
+        if (!attacking)
+        {
+            currentCooldown -= Time.deltaTime;
+            Debug.Log("reducing cooldown " + currentCooldown);
+        }
         if (currentCooldown <= 0f)
         {
             Attack();
@@ -37,6 +42,8 @@ public abstract class WeaponsController : MonoBehaviour
     
     protected virtual void Attack()
     {
+        attacking = true;
+        Debug.Log("attacking " + attacking);
         currentCooldown = cooldownDuration;
     }
 

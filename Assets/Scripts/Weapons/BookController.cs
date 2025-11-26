@@ -17,5 +17,7 @@ public class BookController : WeaponsController
             SpawnObject();
             delay(0.5f);
         }
+        attacking = false;
+        Debug.Log("attacking finished " + attacking);
     }
 }

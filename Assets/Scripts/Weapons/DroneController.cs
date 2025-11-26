@@ -16,5 +16,7 @@ public class DroneController : WeaponsController
             SpawnObject();
             delay((0.1f));
         }
+        attacking = false;
+        Debug.Log("attacking finished " + attacking);
     }
 }

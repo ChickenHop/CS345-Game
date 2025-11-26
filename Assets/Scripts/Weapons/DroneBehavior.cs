@@ -6,9 +6,9 @@ public class DroneBehavior : ProjectileBehavior
     private Transform targetEnemy;
     private Vector3 movementDirection;
     
-    protected void Start()
+    protected override void Start()
     {
-        Destroy(gameObject, destroyAfterSeconds);
+        base.Start();
         
         FindNearestEnemyTarget();
         

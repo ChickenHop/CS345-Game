@@ -23450,7 +23450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &305805316
 Transform:
   m_ObjectHideFlags: 0
@@ -23480,11 +23480,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CalculatorController
   prefab: {fileID: 296766403773059838, guid: cfc6a70bb8efa4100b398ea106c162ad, type: 3}
   damage: 200
-  speed: 0
+  speed: 3
   cooldownDuration: 3
-  pierce: 0
+  pierce: 1
   description: 
-  amount: 0
+  amount: 5
+  attacking: 0
+  projectilePrefabs:
+  - {fileID: 6404903388580849127, guid: c0df8374939ee46baa970896427a2f40, type: 3}
+  - {fileID: 799455326581608122, guid: 9ea72581e7d03430e97a42f790a7b5af, type: 3}
+  - {fileID: 1147397112172767671, guid: 5c18cd88d2b2647c58d943fcf30da3b6, type: 3}
+  - {fileID: 4154974368427219165, guid: bd3d371475e5a42fb931c812ea388b6c, type: 3}
+  spreadAngle: 30
 --- !u!1 &351093709
 GameObject:
   m_ObjectHideFlags: 0
@@ -24590,6 +24597,7 @@ MonoBehaviour:
   pierce: 1
   description: 
   amount: 1
+  attacking: 0
 --- !u!1 &899766014
 GameObject:
   m_ObjectHideFlags: 0
@@ -25102,6 +25110,7 @@ MonoBehaviour:
   pierce: 0
   description: 
   amount: 0
+  attacking: 0
 --- !u!1 &1127342335
 GameObject:
   m_ObjectHideFlags: 0
@@ -25289,6 +25298,7 @@ MonoBehaviour:
   pierce: 3
   description: 
   amount: 1
+  attacking: 0
 --- !u!1 &1486317112
 GameObject:
   m_ObjectHideFlags: 0
