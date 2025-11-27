@@ -19,11 +19,12 @@ public class MathBehvavior : MonoBehaviour
     {
         moveDirection = direction.normalized; 
     }
-    public void Initialize(int dmg, int pierce, float speed)
+    public void Initialize(int dmg, int pierce, float speed, float sacle)
     {
         this.damage = (int)(dmg * damageModifier);
         this.pierce= (int)(pierce * prieceModifier);
         this.speed = speed;
+        this.transform.localScale= new Vector3(sacle, sacle, sacle);
     }
  
     protected virtual void Start()

@@ -14,16 +14,30 @@ public abstract class WeaponsController : MonoBehaviour
     public String description;
     public int amount;
     [SerializeField] protected bool attacking = false;
-
+    public float scale;
+    public float delayBetweenSpawns;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         currentCooldown = cooldownDuration;
     }
+    public void StartSpawning()
+    {
+        StartCoroutine(SpawnWithDelay());
+    }
+    protected IEnumerator SpawnWithDelay()
+    {
+        for (int i = 0; i < amount; i++)
+        {
+            SpawnObject();
+            yield return new WaitForSeconds(delayBetweenSpawns);
+        }
+    }
+    
     protected void SpawnObject()
     {
         GameObject spawnedObj = Instantiate(prefab, transform.position, transform.rotation);
-        spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage,pierce,speed);
+        spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage,pierce,speed,scale);
     }
 
     // Update is called once per frame

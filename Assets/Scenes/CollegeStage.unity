@@ -23484,8 +23484,10 @@ MonoBehaviour:
   cooldownDuration: 3
   pierce: 1
   description: 
-  amount: 5
+  amount: 4
   attacking: 0
+  scale: 1
+  delayBetweenSpawns: 0
   projectilePrefabs:
   - {fileID: 6404903388580849127, guid: c0df8374939ee46baa970896427a2f40, type: 3}
   - {fileID: 799455326581608122, guid: 9ea72581e7d03430e97a42f790a7b5af, type: 3}
@@ -24562,7 +24564,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &898795709
 Transform:
   m_ObjectHideFlags: 0
@@ -24598,6 +24600,8 @@ MonoBehaviour:
   description: 
   amount: 1
   attacking: 0
+  scale: 1
+  delayBetweenSpawns: 0.25
 --- !u!1 &899766014
 GameObject:
   m_ObjectHideFlags: 0
@@ -25075,7 +25079,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1113100461
 Transform:
   m_ObjectHideFlags: 0
@@ -25104,13 +25108,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChemBottleController
   prefab: {fileID: 3557849817502246524, guid: b78f32f4889bd4a78999c607b4f951c0, type: 3}
-  damage: 500
-  speed: 0
+  damage: 10
+  speed: 10
   cooldownDuration: 5
   pierce: 0
   description: 
-  amount: 0
+  amount: 1
   attacking: 0
+  scale: 1
+  delayBetweenSpawns: 1
 --- !u!1 &1127342335
 GameObject:
   m_ObjectHideFlags: 0
@@ -25263,7 +25269,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1307603604
 Transform:
   m_ObjectHideFlags: 0
@@ -25299,6 +25305,8 @@ MonoBehaviour:
   description: 
   amount: 1
   attacking: 0
+  scale: 1
+  delayBetweenSpawns: 0.5
 --- !u!1 &1486317112
 GameObject:
   m_ObjectHideFlags: 0

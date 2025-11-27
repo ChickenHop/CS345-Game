@@ -47,7 +47,7 @@ public class CalculatorController : WeaponsController
             if (spawnedObj.TryGetComponent<MathBehvavior>(out MathBehvavior projectileScript))
             {
                 // Initialize the stats
-                projectileScript.Initialize(damage, pierce, speed);
+                projectileScript.Initialize(damage, pierce, speed, scale);
                 
                 // CRUCIAL: Pass the calculated direction
                 projectileScript.SetDirection(pelletDirection); 

@@ -12,11 +12,7 @@ public class BookController : WeaponsController
     protected override void Attack()
     {
         base.Attack();
-        for (int i=0; i < amount; i++)
-        {
-            SpawnObject();
-            delay(0.5f);
-        }
+        StartSpawning();
         attacking = false;
         Debug.Log("attacking finished " + attacking);
     }

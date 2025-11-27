@@ -8,11 +8,12 @@ public class ProjectileBehavior : MonoBehaviour
     public float speed;
     public float destroyAfterSeconds;
 
-    public void Initialize(int dmg,int pierce, float speed)
+    public void Initialize(int dmg,int pierce, float speed, float scale)
     {
         this.damage = dmg;
         this.pierce = pierce;
         this.speed = speed;
+        this.transform.localScale = new Vector3(scale, scale, scale);
     }
     
     protected virtual void Start()
@@ -22,7 +23,7 @@ public class ProjectileBehavior : MonoBehaviour
     }
     
 
-    protected void OnTriggerEnter2D(Collider2D other)
+    protected virtual void OnTriggerEnter2D(Collider2D other)
     {
         if (enemiesHit < pierce && other.CompareTag("Enemy"))
         {

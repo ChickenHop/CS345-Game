@@ -11,6 +11,8 @@ public class ChemBottleController : WeaponsController
     protected override void Attack()
     {
         base.Attack();
-        SpawnObject();
+        StartSpawning();
+        attacking = false;
+        Debug.Log("attacking finished " + attacking);
     }
 }
