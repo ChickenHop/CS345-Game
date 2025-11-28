@@ -34,7 +34,7 @@ public abstract class WeaponsController : MonoBehaviour
         }
     }
     
-    protected void SpawnObject()
+    protected virtual void SpawnObject()
     {
         GameObject spawnedObj = Instantiate(prefab, transform.position, transform.rotation);
         spawnedObj.GetComponent<ProjectileBehavior>().Initialize(damage,pierce,speed,scale);
