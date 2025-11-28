@@ -5,11 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="55373942-ee83-496b-98dd-e6c5d5c133b4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Weapons/DollarBehavior.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Scripts/Weapons/DollarBehavior.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animation/Swipe.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Swipe.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Art/HomeworkEnemey.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/HomeworkEnemey.png.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Weapons/WeaponsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Weapons/WeaponsController.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -125,7 +126,7 @@
       <workItem from="1763671332997" duration="3844000" />
       <workItem from="1764176458454" duration="8588000" />
       <workItem from="1764252020576" duration="2265000" />
-      <workItem from="1764361889518" duration="811000" />
+      <workItem from="1764361889518" duration="1876000" />
     </task>
     <servers />
   </component>
