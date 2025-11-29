@@ -178,5 +178,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d3efea5c01340718674829926ac830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileBehavior
-  collider: {fileID: 5328888000023635707}
+  damage: 0
+  pierce: 0
+  enemiesHit: 0
+  speed: 0
   destroyAfterSeconds: 3

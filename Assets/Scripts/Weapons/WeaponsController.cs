@@ -16,10 +16,12 @@ public abstract class WeaponsController : MonoBehaviour
     [SerializeField] protected bool attacking = false;
     public float scale;
     public float delayBetweenSpawns;
+    private AudioSource audioSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
         currentCooldown = cooldownDuration;
+        audioSource = GetComponent<AudioSource>();
     }
     public void StartSpawning()
     {
@@ -59,6 +61,7 @@ public abstract class WeaponsController : MonoBehaviour
         attacking = true;
         Debug.Log("attacking " + attacking);
         currentCooldown = cooldownDuration;
+        audioSource.Play();
     }
 
     protected IEnumerator delay(float i)

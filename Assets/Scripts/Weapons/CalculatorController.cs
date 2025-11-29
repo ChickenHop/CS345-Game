@@ -61,8 +61,6 @@ public class CalculatorController : WeaponsController
     {
         base.Attack();
         SpawnObjects();
-        
-        
     }
     private Transform FindNearestEnemyTransform()
     {

@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     public bool isPaused = false;
     public WeaponUIScript weaponUIScript;
     [SerializeField] private GameObject[] weaponPool;
+    private AudioSource audioSource;
     void Awake()
     {
         if (instance == null)
@@ -27,6 +28,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UpdateExpBar();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -67,6 +69,7 @@ public class GameManager : MonoBehaviour
 
     private void LevelUp()
     {
+        audioSource.Play();
         currentLevel++;
         float overflow = currentEXP - expForLevelUp;
         expForLevelUp = (float)Math.Ceiling(expForLevelUp * (1 + increaseExpForLevelUp));
