@@ -20,7 +20,6 @@ public class AudioManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        AudioManager.instance.PlaySound(clip,nolue);
     }
 
     // Update is called once per frame
