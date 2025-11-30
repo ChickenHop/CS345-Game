@@ -7,6 +7,7 @@ public class ProjectileBehavior : MonoBehaviour
     public int enemiesHit = 0;
     public float speed;
     public float destroyAfterSeconds;
+    public AudioClip clip;
 
     public void Initialize(int dmg,int pierce, float speed, float scale)
     {
@@ -33,6 +34,7 @@ public class ProjectileBehavior : MonoBehaviour
             {
                 Debug.Log("Damage: " + damage);
                 entity.TakeDamage(damage);
+                AudioManager.instance.PlaySound(clip, 1);
             }
             if (enemiesHit >= pierce)
             {

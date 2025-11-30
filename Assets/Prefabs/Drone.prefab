@@ -183,3 +183,4 @@ MonoBehaviour:
   enemiesHit: 0
   speed: 0
   destroyAfterSeconds: 5
+  clip: {fileID: 8300000, guid: 544443c6f518e4522ad22b1e024a2b00, type: 3}

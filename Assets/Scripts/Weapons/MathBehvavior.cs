@@ -10,6 +10,7 @@ public class MathBehvavior : MonoBehaviour
     public float damageModifier;
     public float prieceModifier;
     private Vector3 moveDirection;
+    public AudioClip clip;
     
     void Update()
     {
@@ -43,6 +44,7 @@ public class MathBehvavior : MonoBehaviour
             {
                 Debug.Log("Damage: " + damage);
                 entity.TakeDamage(damage);
+                AudioManager.instance.PlaySound(clip, 1);
             }
             if (enemiesHit >= pierce)
             {
