@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SpeedBoost
   m_EditorClassIdentifier: Assembly-CSharp::StatBoostItem
   itemName: Speed Boost
-  icon: {fileID: 3371271238473578452, guid: c99fc54b8d3a8744e863acdc737d09b7, type: 3}
+  icon: {fileID: 21300000, guid: c99fc54b8d3a8744e863acdc737d09b7, type: 3}
   speedMultiplier: 1.1
   healthMultiplier: 1
