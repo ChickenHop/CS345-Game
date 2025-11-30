@@ -3,23 +3,34 @@ using UnityEngine;
 public class MusicNoteBehavior : ProjectileBehavior
 {
     public float moveSpeed = 5f;
-    public float amplitude = 0.5f;
+    public float amplitude = 0.1f;
     public float frequency = 5f;
+    public float waveStrenght = 0.3f;
 
     private Vector3 shootDirection;
     private Vector3 perpendicularDirection;
     private float time;
 
-    void Initialize(Vector3 direction)
-    {
+    void Start()
+    { 
+        base.Start();
         // Normalize shooting direction
-        shootDirection = direction.normalized;
+        int rand = Random.Range(0,100);
+        if (rand <= 50)
+        {
+            shootDirection = transform.right;
+        }
+        if (rand >= 51){
+            shootDirection = -transform.right;
+        }
 
         // Get a perpendicular vector for oscillation
         perpendicularDirection = new Vector3(-shootDirection.y, shootDirection.x, 0);
+        time = 0f;
+
     }
 
-    void Update()
+    void FixedUpdate()
     {
         time += Time.deltaTime;
 
@@ -27,9 +38,9 @@ public class MusicNoteBehavior : ProjectileBehavior
         Vector3 forwardMove = shootDirection * moveSpeed * Time.deltaTime;
 
         // Sine wave offset
-        float sineOffset = Mathf.Sin(time * frequency) * amplitude;
+        float sineOffset = Mathf.Cos(time * frequency) * amplitude;
         Vector3 waveMove = perpendicularDirection * sineOffset;
 
-        transform.position += forwardMove + waveMove * Time.deltaTime;
+        transform.position += forwardMove + waveMove * waveStrenght;
     }
 }
