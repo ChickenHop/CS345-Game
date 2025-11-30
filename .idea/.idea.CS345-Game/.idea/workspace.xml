@@ -6,11 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="55373942-ee83-496b-98dd-e6c5d5c133b4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/HomeworkMoving.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animation/Swipe.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animation/Swipe.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Art/HomeworkEnemey.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Art/HomeworkEnemey.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/CollegeStage.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Electronic Highway Sign SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Electronic Highway Sign SDF.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,6 +17,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/AudioManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/EnemyEntity.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/GameManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Weapons/ChemBottleBehavior.cs" root0="FORCE_HIGHLIGHTING" />
@@ -127,6 +124,7 @@
       <workItem from="1764176458454" duration="8588000" />
       <workItem from="1764252020576" duration="2265000" />
       <workItem from="1764361889518" duration="1876000" />
+      <workItem from="1764527105693" duration="1802000" />
     </task>
     <servers />
   </component>
