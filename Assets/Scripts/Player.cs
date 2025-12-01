@@ -59,33 +59,9 @@ public class PlayerEntity : Entity
         moveDirection = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")).normalized;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.collider.CompareTag("Enemy"))
-        {
-            TryAttackPlayer(collision.collider.GetComponent<EnemyEntity>());
-        }
-    }
-
-    private void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.collider.CompareTag("Enemy"))
-        {
-            TryAttackPlayer(collision.collider.GetComponent<EnemyEntity>());
-        }
-    }
-
     public void UpdateHealthBar()
     {
         healthBar.fillAmount = health / defaultHealth;
     }
-
-    private void TryAttackPlayer(EnemyEntity Enemy)
-    {
-        if (Enemy != null && Time.time - lastAttackTime >= attackCooldown)
-        {
-            Enemy.TakeDamage(attackDamage);
-            lastAttackTime = Time.time;
-        }
-    }
+    
 }
