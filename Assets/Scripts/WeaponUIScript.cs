@@ -9,6 +9,16 @@ public class WeaponUIScript : MonoBehaviour
     public Text[] names;
     private InventoryUI inventoryUI;
     public WeaponAdder[] chooseableWeapons;
+    
+    void Awake()
+    {
+        // The 'true' parameter includes inactive children
+        chooseableWeapons = GetComponentsInChildren<WeaponAdder>(true);
+    
+        Debug.Log($"Found {chooseableWeapons.Length} WeaponSlots (including inactive)");
+    
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
