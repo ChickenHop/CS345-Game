@@ -8,7 +8,7 @@ public class ExpOrb : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            PlayerExperience.Instance.AddExperience(xpValue);
+            GameManager.instance.addExp(xpValue);
             Destroy(gameObject);
         }
     }
