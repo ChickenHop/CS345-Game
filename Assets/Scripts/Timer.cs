@@ -15,9 +15,9 @@ public class Timer : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void OnEnable()
     {
-        
+        StartCoroutine(TimerCountDown());
     }
     private IEnumerator  TimerCountDown()
     {
