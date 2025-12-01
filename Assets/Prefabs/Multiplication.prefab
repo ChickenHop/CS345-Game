@@ -157,4 +157,4 @@ MonoBehaviour:
   destroyAfterSeconds: 4
   damageModifier: 2
   prieceModifier: 1
-  clip: {fileID: 8300000, guid: 544443c6f518e4522ad22b1e024a2b00, type: 3}
+  clip: {fileID: 8300000, guid: 443ee15c6ec584ff8882a921f36712bc, type: 3}

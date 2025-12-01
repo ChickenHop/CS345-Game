@@ -155,8 +155,10 @@ MonoBehaviour:
   enemiesHit: 0
   speed: 0
   destroyAfterSeconds: 3
-  clip: {fileID: 0}
+  clip: {fileID: 8300000, guid: aba969aaf83a348909e13b6b96b1cef3, type: 3}
   moveSpeed: 5
   amplitude: 0.5
   frequency: 5
-  waveIntensity: 1
+  waveStrenght: 0.3
+  clip2: {fileID: 8300000, guid: 085eaf3ab4f2243c1877e84ab64ad79c, type: 3}
+  clip3: {fileID: 8300000, guid: b78cb4170ddbe462b8bd7d8904081db1, type: 3}

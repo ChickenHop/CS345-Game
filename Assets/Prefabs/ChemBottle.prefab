@@ -137,10 +137,14 @@ MonoBehaviour:
   enemiesHit: 0
   speed: 0
   destroyAfterSeconds: 5
+  clip: {fileID: 8300000, guid: fe7da4c087ae0400ab42df1fbc751789, type: 3}
   chemBottle: {fileID: 8122686020059512971}
   spillCollider: {fileID: 983430926112881368}
   spill: {fileID: 6283735826808428640, guid: 4d5a6da2d047b4475aa52ae5a659608a, type: 3}
   rb: {fileID: 3064241709278718938}
+  breakDelay: 1.5
+  damageTickRate: 0.5
+  rotationSpeed: 180
 --- !u!61 &983430926112881368
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -64,6 +64,7 @@ public class ChemBottleBehavior : ProjectileBehavior
         }
 
         Destroy(gameObject, destroyAfterSeconds);
+        AudioManager.instance.PlaySound(clip, 1);
     }
     
 

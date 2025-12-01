@@ -10,12 +10,15 @@ public class MusicNoteBehavior : ProjectileBehavior
     private Vector3 shootDirection;
     private Vector3 perpendicularDirection;
     private float time;
+    public AudioClip clip2;
+    public AudioClip clip3;
+    private int rand;
 
     void Start()
     { 
         base.Start();
         // Normalize shooting direction
-        int rand = Random.Range(0,100);
+        rand = Random.Range(0,100);
         if (rand <= 50)
         {
             shootDirection = transform.right;
@@ -27,7 +30,6 @@ public class MusicNoteBehavior : ProjectileBehavior
         // Get a perpendicular vector for oscillation
         perpendicularDirection = new Vector3(-shootDirection.y, shootDirection.x, 0);
         time = 0f;
-
     }
 
     void FixedUpdate()
@@ -42,5 +44,34 @@ public class MusicNoteBehavior : ProjectileBehavior
         Vector3 waveMove = perpendicularDirection * sineOffset;
 
         transform.position += forwardMove + waveMove * waveStrenght;
+    }
+
+    protected virtual void OnTriggerEnter2D(Collider2D other)
+    {
+        if (enemiesHit < pierce && other.CompareTag("Enemy"))
+        {
+            enemiesHit++;
+            EnemyEntity entity = other.GetComponent<EnemyEntity>();
+            if (entity != null)
+            {
+                Debug.Log("Damage: " + damage);
+                entity.TakeDamage(damage);
+
+                rand = Random.Range(0,3);
+                if (rand == 0)
+                {
+                    AudioManager.instance.PlaySound(clip, 1);
+                } else if (rand == 1) {
+                    AudioManager.instance.PlaySound(clip2, 1);
+                } else if (rand == 2)
+                {
+                    AudioManager.instance.PlaySound(clip3, 1);
+                }
+            }
+            if (enemiesHit >= pierce)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 }
