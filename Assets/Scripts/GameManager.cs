@@ -5,6 +5,7 @@ using System.Net.Mime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = System.Random;
 
 public class GameManager : MonoBehaviour
 {
@@ -162,11 +163,28 @@ public class GameManager : MonoBehaviour
 
     public void ShowStarterChoices()
     {
+        Random random = new Random();
+        HashSet<int> uniqueNumbers = new HashSet<int>();
+        int count = 3;
+        int min = 0;
+        
+
+        while (uniqueNumbers.Count < count)
+        {
+            int randomNumber = random.Next(min, weaponPool.Count);
+            uniqueNumbers.Add(randomNumber); // Add returns true if the element was added (i.e., it's unique)
+        }
+        List<int> nums = new List<int>();
+        foreach (int uniqueNumber in uniqueNumbers)
+        {
+            nums.Add(uniqueNumber);
+        }
+  
         weaponUIScript.gameObject.SetActive(true);
-        weaponUIScript.setChooseables(weaponPool[1], weaponPool[2], weaponPool[3]);
-        var wc0 = weaponPool[1].GetComponent<WeaponsController>();
-        var wc1 = weaponPool[2].GetComponent<WeaponsController>();
-        var wc2 = weaponPool[3].GetComponent<WeaponsController>();
+        weaponUIScript.setChooseables(weaponPool[nums[0]], weaponPool[nums[1]], weaponPool[nums[2]]);
+        var wc0 = weaponPool[nums[0]].GetComponent<WeaponsController>();
+        var wc1 = weaponPool[nums[1]].GetComponent<WeaponsController>();
+        var wc2 = weaponPool[nums[2]].GetComponent<WeaponsController>();
 
         // Set images
         weaponUIScript.setImages(wc0.icon, wc1.icon, wc2.icon);
