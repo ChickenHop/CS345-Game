@@ -39,6 +39,13 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         UpdateExpBar();
+
+        Invoke("StarterWeaponSelection", 0.1f);
+    }
+    private void StarterWeaponSelection()
+    {
+        Pause();
+        ShowStarterChoices();
     }
 
     // Update is called once per frame
@@ -88,8 +95,77 @@ public class GameManager : MonoBehaviour
         expForLevelUp = (float)Math.Ceiling(expForLevelUp * (1 + increaseExpForLevelUp));
         currentEXP = (float)Math.Floor( overflow);
         expBar.fillAmount = currentEXP/ expForLevelUp;
+        ShowWeaponChoices();
     }
-    
+
+    public void ShowWeaponChoices()
+    {
+        weaponUIScript.gameObject.SetActive(true);
+
+        List<GameObject> choices = new List<GameObject>();
+        List<GameObject> ownedWeapons = new List<GameObject>(currentWeapons);
+
+        while (choices.Count < 3)
+        {
+            // 50% chance to offer upgrade for a weapon you already have
+            if (ownedWeapons.Count > 0 && UnityEngine.Random.value < 0.5f)
+            {
+                int index = UnityEngine.Random.Range(0, ownedWeapons.Count);
+                GameObject upgradeWeapon = ownedWeapons[index];
+
+                if (!choices.Contains(upgradeWeapon))
+                {
+                    choices.Add(upgradeWeapon);
+                    continue;
+                }
+            }
+
+            // pick new weapon
+            if (weaponPool.Count == 0)
+                break;
+
+            int rand = UnityEngine.Random.Range(0, weaponPool.Count);
+            GameObject randomWeapon = weaponPool[rand];
+            weaponPool.RemoveAt(rand);
+
+            if (!choices.Contains(randomWeapon))
+                choices.Add(randomWeapon);
+        }
+
+        // In case weaponPool is small
+        while (choices.Count < 3)
+        {
+            choices.Add(weaponPool[UnityEngine.Random.Range(0, weaponPool.Count)]);
+        }
+
+        // Assign chosen weapons to the UI
+        weaponUIScript.setChooseables(choices[0], choices[1], choices[2]);
+
+        // Get their components
+        var wc0 = choices[0].GetComponent<WeaponsController>();
+        var wc1 = choices[1].GetComponent<WeaponsController>();
+        var wc2 = choices[2].GetComponent<WeaponsController>();
+
+        // Set images
+        weaponUIScript.setImages(wc0.icon, wc1.icon, wc2.icon);
+
+        // Set descriptions
+        weaponUIScript.descriptions[0].text = wc0.description;
+        weaponUIScript.descriptions[1].text = wc1.description;
+        weaponUIScript.descriptions[2].text = wc2.description;
+
+        // Set names
+        weaponUIScript.names[0].text = wc0.name;
+        weaponUIScript.names[1].text = wc1.name;
+        weaponUIScript.names[2].text = wc2.name;
+    }
+
+    public void ShowStarterChoices()
+    {
+        weaponUIScript.gameObject.SetActive(true);
+        weaponUIScript.setChooseables(weaponPool[1], weaponPool[2], weaponPool[3]);
+    }
+
 
     public void UpdateExpBar()
     {
@@ -101,8 +177,4 @@ public class GameManager : MonoBehaviour
         weaponUIScript.enabled = true;
     }
 
-    public void setWeaponsForChoice()
-    {
-        
-    }
 }
