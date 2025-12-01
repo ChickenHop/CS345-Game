@@ -4,23 +4,28 @@ using System.Collections.Generic;
 public class EnemySpawner : MonoBehaviour
 {
     [Header("References")]
-    public Transform player;                    // Player reference
-    [SerializeField] private GameObject[] enemyPrefabs;  // Enemies to spawn
+    public Transform player;
+    [SerializeField] private GameObject[] enemyPrefabs;
 
     [Header("Spawn Settings")]
-    [SerializeField] private float spawnRadius = 8f;     // Distance from player
-    [SerializeField] private float initialSpawnInterval = 2f; // Time between spawns
-    [SerializeField] private int enemiesPerWave = 1;     // Enemies per spawn
+    [SerializeField] private float spawnRadius = 8f;
+    [SerializeField] private float initialSpawnInterval = 2f;
+    [SerializeField] private int enemiesPerWave = 1;
 
     [Header("Scaling Over Time")]
-    [SerializeField] private float spawnAcceleration = 0.95f; // Multiplier for faster spawns
-    [SerializeField] private float difficultyIncreaseInterval = 30f; // every X seconds
+    [SerializeField] private float spawnAcceleration = 0.95f;
+    [SerializeField] private float difficultyIncreaseInterval = 30f;
     [SerializeField] private int maxEnemies = 300;
 
     private float spawnTimer;
     private float difficultyTimer;
     private float currentSpawnInterval;
     private List<GameObject> activeEnemies = new List<GameObject>();
+
+    private float totalElapsedTime = 0f;
+
+    private bool enemy3Unlocked = false;
+    private bool enemy4Unlocked = false;
 
     void Start()
     {
@@ -36,10 +41,12 @@ public class EnemySpawner : MonoBehaviour
     {
         if (player == null) return;
 
-        // Clean up dead enemies
+        totalElapsedTime += Time.deltaTime;
+
+        HandleEnemyUnlocks();
+
         activeEnemies.RemoveAll(e => e == null);
 
-        // Spawn loop
         spawnTimer -= Time.deltaTime;
         if (spawnTimer <= 0f && activeEnemies.Count < maxEnemies)
         {
@@ -52,28 +59,49 @@ public class EnemySpawner : MonoBehaviour
         if (difficultyTimer >= difficultyIncreaseInterval)
         {
             difficultyTimer = 0f;
-            currentSpawnInterval *= spawnAcceleration; // spawns faster
-            enemiesPerWave += 1; // spawns more enemies
+            currentSpawnInterval *= spawnAcceleration;
+            enemiesPerWave += 1;
             Debug.Log($"Spawner leveled up: {currentSpawnInterval}s interval, {enemiesPerWave} enemies per wave");
+        }
+    }
+
+    private void HandleEnemyUnlocks()
+    {
+        // Unlock enemy 3 at 2:30 (150 seconds)
+        if (!enemy3Unlocked && totalElapsedTime >= 150f)
+        {
+            enemy3Unlocked = true;
+        }
+
+        // Unlock enemy 4 at 4:00 (240 seconds)
+        if (!enemy4Unlocked && totalElapsedTime >= 240f)
+        {
+            enemy4Unlocked = true;
         }
     }
 
     private void SpawnWave()
     {
         for (int i = 0; i < enemiesPerWave; i++)
-        {
             SpawnEnemy();
-        }
     }
 
     private void SpawnEnemy()
     {
         if (enemyPrefabs.Length == 0) return;
-
-        // Choose a random enemy prefab
-        GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-
-        // Choose a random spawn position in a ring around player
+        GameObject prefab;
+        if (enemy3Unlocked)
+        {
+            prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length-1)];
+        }
+        else if (enemy4Unlocked)
+        {
+            prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+        }
+        else
+        {
+            prefab = enemyPrefabs[Random.Range(0, 2)];
+        }
         Vector2 randomDirection = Random.insideUnitCircle.normalized;
         Vector3 spawnPos = player.position + (Vector3)(randomDirection * spawnRadius);
 
