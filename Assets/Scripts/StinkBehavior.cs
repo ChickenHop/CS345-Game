@@ -1,33 +1,23 @@
 using System.Collections;
 using UnityEngine;
 
-public class StinkBehavior : MonoBehaviour
+public class StinkBehavior : WeaponsController
 {
-    public int damage;
+   
     private Coroutine damageCoroutine;
     public float damageTickRate = 0.5f;
     public Vector3 rotationSpeed = new Vector3(0, 0, 0);
-    public float scale = 1.5f;
     
-    public Sprite icon;
-    public string name;
-    public string description;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        this.transform.localScale = new Vector3(scale, scale, scale);
+        transform.localScale = new Vector3(scale, scale, scale);
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         transform.Rotate(rotationSpeed * Time.deltaTime);
-    }
-
-    public void UpdateScale(float num)
-    {
-        this.scale = num;
-        transform.localScale = new Vector3(scale, scale, scale);
     }
     
     protected void OnTriggerEnter2D(Collider2D other)

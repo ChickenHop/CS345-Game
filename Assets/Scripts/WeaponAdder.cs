@@ -4,6 +4,9 @@ public class WeaponAdder : MonoBehaviour
 {
     public GameObject weapon;
     private InventoryUI inventoryUI;
+    public GameObject statement;
+
+    public GameObject chooser;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,5 +30,14 @@ public class WeaponAdder : MonoBehaviour
         weapon.SetActive(true);
         Sprite sprite = weapon.GetComponent<SpriteRenderer>().sprite;
         inventoryUI.setWeaponImage(sprite);
+        if (GameManager.instance.weaponPool.Contains(weapon))
+        {
+            GameManager.instance.weaponPool.Remove(weapon);
+            GameManager.instance.currentWeapons.Add(weapon);
+        }
+        GameManager.instance.Resume();
+        chooser.SetActive(false);
+        statement.SetActive(false);
+        
     }
 }

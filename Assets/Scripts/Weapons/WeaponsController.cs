@@ -18,6 +18,7 @@ public abstract class WeaponsController : MonoBehaviour
     [SerializeField] protected bool attacking = false;
     public float scale;
     public float delayBetweenSpawns;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
