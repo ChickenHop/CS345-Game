@@ -227,6 +227,9 @@ MonoBehaviour:
   player: {fileID: 512574218}
   enemyPrefabs:
   - {fileID: 2031817361120595713, guid: 78eb729a48dbdde4394fe3f004755281, type: 3}
+  - {fileID: 251144204132519996, guid: 194091e4ea0a84e49856376be9ffa86e, type: 3}
+  - {fileID: 8638671280725805236, guid: b65bb93feb795478887b7fc62352c00e, type: 3}
+  - {fileID: 4142508964363968693, guid: e6a9fe31292e345fabfff2eecf0ca0b6, type: 3}
   spawnRadius: 12
   initialSpawnInterval: 2
   enemiesPerWave: 3
