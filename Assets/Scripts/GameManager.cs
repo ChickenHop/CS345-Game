@@ -164,6 +164,22 @@ public class GameManager : MonoBehaviour
     {
         weaponUIScript.gameObject.SetActive(true);
         weaponUIScript.setChooseables(weaponPool[1], weaponPool[2], weaponPool[3]);
+        var wc0 = weaponPool[1].GetComponent<WeaponsController>();
+        var wc1 = weaponPool[2].GetComponent<WeaponsController>();
+        var wc2 = weaponPool[3].GetComponent<WeaponsController>();
+
+        // Set images
+        weaponUIScript.setImages(wc0.icon, wc1.icon, wc2.icon);
+
+        // Set descriptions
+        weaponUIScript.descriptions[0].text = wc0.description;
+        weaponUIScript.descriptions[1].text = wc1.description;
+        weaponUIScript.descriptions[2].text = wc2.description;
+
+        // Set names
+        weaponUIScript.names[0].text = wc0.name;
+        weaponUIScript.names[1].text = wc1.name;
+        weaponUIScript.names[2].text = wc2.name;
     }
 
 

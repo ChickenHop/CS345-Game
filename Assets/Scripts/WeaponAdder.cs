@@ -47,6 +47,7 @@ public class WeaponAdder : MonoBehaviour
     public void setWeapon(GameObject obj)
     {
         weapon = obj;
+        Debug.Log("Name " + obj.name);
     }
     
     [ContextMenu("Add")]
