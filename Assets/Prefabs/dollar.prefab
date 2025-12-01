@@ -183,5 +183,6 @@ MonoBehaviour:
   enemiesHit: 0
   speed: 0
   destroyAfterSeconds: 4
+  clip: {fileID: 8300000, guid: e74f97f80c8394f0d963ba8bbcfedc52, type: 3}
   rotationSpeed: 180
   rb: {fileID: 7179265177774099137}
