@@ -13,6 +13,7 @@ public abstract class WeaponsController : MonoBehaviour
     public int pierce;
     public String description;
     public string name;
+    public Sprite icon;
     public int amount;
     [SerializeField] protected bool attacking = false;
     public float scale;
