@@ -8,6 +8,9 @@ public class StinkBehavior : MonoBehaviour
     public float damageTickRate = 0.5f;
     public Vector3 rotationSpeed = new Vector3(0, 0, 0);
     public float scale = 1.5f;
+
+    public string name;
+    public string description;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

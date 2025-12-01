@@ -12,6 +12,7 @@ public abstract class WeaponsController : MonoBehaviour
     private float currentCooldown;
     public int pierce;
     public String description;
+    public string name;
     public int amount;
     [SerializeField] protected bool attacking = false;
     public float scale;

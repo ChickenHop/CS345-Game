@@ -23450,7 +23450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &305805316
 Transform:
   m_ObjectHideFlags: 0
@@ -23483,7 +23483,8 @@ MonoBehaviour:
   speed: 3
   cooldownDuration: 3
   pierce: 1
-  description: 
+  description: Calculate the best odds of winning
+  name: 
   amount: 4
   attacking: 0
   scale: 1
@@ -23942,7 +23943,8 @@ MonoBehaviour:
   speed: 2
   cooldownDuration: 5
   pierce: 2
-  description: 
+  description: Make it rain!!!
+  name: 
   amount: 5
   attacking: 0
   scale: 1
@@ -24581,6 +24583,7 @@ MonoBehaviour:
   cooldownDuration: 5
   pierce: 2
   description: 
+  name: 
   amount: 5
   attacking: 0
   scale: 1
@@ -24710,6 +24713,7 @@ MonoBehaviour:
   cooldownDuration: 2
   pierce: 1
   description: 
+  name: 
   amount: 1
   attacking: 0
   scale: 1
@@ -25367,7 +25371,8 @@ MonoBehaviour:
   speed: 10
   cooldownDuration: 5
   pierce: 0
-  description: 
+  description: Should have worn gloves for this one
+  name: 
   amount: 1
   attacking: 0
   scale: 1
@@ -25630,7 +25635,8 @@ MonoBehaviour:
   speed: 1
   cooldownDuration: 2
   pierce: 3
-  description: 
+  description: 'Give your enemies head trama '
+  name: 
   amount: 1
   attacking: 0
   scale: 1
