@@ -99,6 +99,8 @@ public class GameManager : MonoBehaviour
         currentEXP = (float)Math.Floor( overflow);
         expBar.fillAmount = currentEXP/ expForLevelUp;
         ShowWeaponChoices();
+        PlayerEntity.Instance.HealPercent(0.10f);
+
     }
 
     public void ShowWeaponChoices()

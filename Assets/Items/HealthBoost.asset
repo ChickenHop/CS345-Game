@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Health Boost
   icon: {fileID: 21300000, guid: 0e9bbd13bcf09ac4c860ba0c03699c86, type: 3}
   speedMultiplier: 1
-  healthMultiplier: 1.1
+  healthMultiplier: 1.01

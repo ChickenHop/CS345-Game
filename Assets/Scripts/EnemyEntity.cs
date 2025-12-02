@@ -23,9 +23,13 @@ public class EnemyEntity : Entity
 
     protected override void Move()
     {
-        transform.position = Vector2.MoveTowards(transform.position, PlayerEntity.Instance.transform.position, moveSpeed * Time.deltaTime);
+        Vector2 direction = (PlayerEntity.Instance.transform.position - transform.position).normalized;
 
+        rigidBody.MovePosition(
+            rigidBody.position + direction * moveSpeed * Time.fixedDeltaTime
+        );
     }
+
 
     private void OnCollisionEnter2D(Collision2D collision)
     {

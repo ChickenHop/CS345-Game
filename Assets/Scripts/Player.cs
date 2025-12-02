@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerEntity : Entity
 {
@@ -11,6 +13,8 @@ public class PlayerEntity : Entity
     [SerializeField] public SpriteRenderer sprite;
     private float lastAttackTime = -Mathf.Infinity;
     [SerializeField] private Image healthBar;
+    private float regenTimer = 0f;
+
     void Awake()
     {
         if (Instance == null)
@@ -18,7 +22,14 @@ public class PlayerEntity : Entity
             Instance = this;
         }
     }
-   
+    public void HealPercent(float percent)
+    {
+        float healAmount = defaultHealth * percent;
+        int intHeal = Mathf.RoundToInt(healAmount);
+
+        health = Mathf.Min(health + intHeal, Mathf.RoundToInt(defaultHealth));
+        UpdateHealthBar();
+    }
     protected override void CustomStart()
     {
         defaultHealth = health;
@@ -28,7 +39,6 @@ public class PlayerEntity : Entity
     {
         int newMax = Mathf.RoundToInt(defaultHealth * multiplier);
         int delta = newMax - health;
-        health += delta;        // optional: heal the increase immediately
         defaultHealth = newMax; // update the max
         Debug.Log($"Health increased: new health = {health}");
     }
@@ -57,6 +67,17 @@ public class PlayerEntity : Entity
     void Update()
     {
         moveDirection = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")).normalized;
+        regenTimer += Time.deltaTime;
+
+        if (regenTimer >= 1f)
+        {
+            regenTimer = 0f;
+
+            int regenAmount = Mathf.RoundToInt(defaultHealth * 0.01f);
+            health = Mathf.Min(health + regenAmount, Mathf.RoundToInt(defaultHealth));
+            UpdateHealthBar();
+        }
+        ;
     }
 
     public void UpdateHealthBar()
