@@ -4,6 +4,7 @@ public class AudioManager : MonoBehaviour
 {
     [SerializeField] public AudioSource audioSource;
     public static AudioManager instance;
+    public AudioClip audioClip;
 
     void Awake()
     {
@@ -25,6 +26,10 @@ public class AudioManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+    }
+    public void Playclick()
+    {
+        audioSource.PlayOneShot(audioClip);
+        Debug.Log("click");
     }
 }
