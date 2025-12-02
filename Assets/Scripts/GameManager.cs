@@ -20,8 +20,10 @@ public class GameManager : MonoBehaviour
     public WeaponUIScript weaponUIScript;
     public List<GameObject> weaponPool= new List<GameObject>();
     public AudioClip clip;
-    public List<GameObject> currentWeapons = new List<GameObject>(4);
-
+    public List<GameObject> currentWeapons = new List<GameObject>();
+    public GameObject inventoryUI;
+    public GameObject winScreen;
+    public GameObject loseScreen;
     public GameObject Statement;
     public GameObject Timer;
     void Awake()
@@ -200,6 +202,22 @@ public class GameManager : MonoBehaviour
         weaponUIScript.names[2].text = wc2.name;
     }
 
+    public void Win()
+    {
+        winScreen.SetActive(true);
+        Pause();
+        Timer.SetActive(false);
+        inventoryUI.gameObject.SetActive(false);
+    }
+
+    public void Lose()
+    {
+        loseScreen.SetActive(true);
+        Pause();
+        Timer.SetActive(false);
+        inventoryUI.gameObject.SetActive(false);
+    }
+
 
     public void UpdateExpBar()
     {
@@ -210,5 +228,11 @@ public class GameManager : MonoBehaviour
     {
         weaponUIScript.enabled = true;
     }
+    
 
+    public void Reset()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Resume();
+    }
 }

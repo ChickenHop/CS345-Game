@@ -82,4 +82,33 @@ public class CalculatorController : WeaponsController
         }
         return nearestEnemyTransform;
     }
+    public override void BecomeMajor()
+    {
+        base.BecomeMajor();
+        damage = (int)(damage * 1.5);
+        pierce = (pierce * 2);
+        amount = (int)(amount * 1.5);
+        cooldownDuration = cooldownDuration * 0.9f;
+    }
+    public override void LevelUpWeapon()
+    {
+        base.LevelUpWeapon();
+        damage += damageUP;
+        if (WeaponLevel % 2 == 0)
+        {
+            cooldownDuration = cooldownDuration * 0.9f;
+            
+        }
+
+        if (WeaponLevel % 3 == 0)
+        {
+            pierce += 1;
+        }
+
+        if (WeaponLevel % 4 == 0)
+        {
+            amount += 2;
+        }
+        
+    }
 }

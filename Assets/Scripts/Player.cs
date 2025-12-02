@@ -63,5 +63,18 @@ public class PlayerEntity : Entity
     {
         healthBar.fillAmount = health / defaultHealth;
     }
+    public override void TakeDamage(int amount)
+    {
+        health -= amount;
+
+        if (!isFlashing)
+            StartCoroutine(FlashRed());
+
+        if (health <= 0)
+        {
+            Die();
+            GameManager.instance.Lose();
+        }
+    }
     
 }

@@ -6,19 +6,22 @@ using UnityEngine.Timeline;
 public abstract class WeaponsController : MonoBehaviour
 {
     public GameObject prefab;
-    public int damage;
+    public int damage; //how much damage weapon does
     public float speed;
-    public float cooldownDuration;
+    public float cooldownDuration; //how long between attacks
     private float currentCooldown;
-    public int pierce;
+    public int pierce; //how many enemes weapon can hit before being destorey
     public String description;
     public string name;
     public Sprite icon;
-    public int amount;
+    public int amount; // how many objects are spawned
     [SerializeField] protected bool attacking = false;
-    public float scale;
+    public float scale; //how big weapon is
     public float delayBetweenSpawns;
+    protected int WeaponLevel=1;
+    public int damageUP; //how much damage added on level up
     
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
@@ -56,6 +59,20 @@ public abstract class WeaponsController : MonoBehaviour
             Attack();
         }
     }
+
+    [ContextMenu("LevelUp")]
+    public virtual void LevelUpWeapon()
+    {
+        Debug.Log("Level up");
+        WeaponLevel++;
+    }
+
+    public virtual void BecomeMajor()
+    {
+        Debug.Log("BecomeMajor");
+        GameManager.instance.fristWeapon=false;
+    }
+    
     
     protected virtual void Attack()
     {

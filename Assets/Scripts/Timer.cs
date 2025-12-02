@@ -28,6 +28,11 @@ public class Timer : MonoBehaviour
             int seconds = Mathf.FloorToInt(timelimit % 60);
             timer.text = string.Format("{0:00}:{1:00}", minutes, seconds);
             yield return new WaitForSeconds(1f);
+
+            if (timelimit <= 0)
+            {
+                GameManager.instance.Win();
+            }
         }
 	    
     }

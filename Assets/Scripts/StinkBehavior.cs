@@ -72,4 +72,28 @@ public class StinkBehavior : WeaponsController
             target.TakeDamage(damage);
         }
     }
+    public override void BecomeMajor()
+    {
+        base.BecomeMajor();
+        damage = (int)(damage * 1.5);
+        scale = scale * 2;
+        transform.localScale = new Vector3(scale, scale, scale);
+        damageTickRate = damageTickRate * 0.75f;
+    }
+    public override void LevelUpWeapon()
+    {
+        base.LevelUpWeapon();
+        damage += damageUP;
+        if (WeaponLevel % 2 == 0)
+        {
+            damageTickRate = damageTickRate * 0.9f;
+            
+        }
+        if (WeaponLevel % 4 == 0)
+        {
+            scale++;
+            transform.localScale = new Vector3(scale, scale, scale);
+        }
+        
+    }
 }

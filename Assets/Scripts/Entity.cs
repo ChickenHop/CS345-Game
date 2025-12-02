@@ -14,7 +14,7 @@ public abstract class Entity : MonoBehaviour
     public string opponentTag;
 
     [SerializeField] private float flashDuration = 0.1f;
-    private bool isFlashing = false;
+    protected bool isFlashing = false;
     private Color originalColor;
 
     void Start()
@@ -42,7 +42,7 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    private IEnumerator FlashRed()
+    protected IEnumerator FlashRed()
     {
         isFlashing = true;
         spriteRenderer.color = Color.red;
