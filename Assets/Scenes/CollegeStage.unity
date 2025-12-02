@@ -23856,7 +23856,7 @@ MonoBehaviour:
   cooldownDuration: 5
   pierce: 2
   description: Make it rain!!!
-  name: Bussiness
+  name: Business
   icon: {fileID: 21300000, guid: 090018e645bd34dafa519d661afacff3, type: 3}
   amount: 5
   attacking: 0
