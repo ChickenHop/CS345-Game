@@ -43,7 +43,6 @@ public class WeaponAdder : MonoBehaviour
         {   
             GameManager.instance.currentWeapons.Add(weapon);
             GameManager.instance.weaponPool.Remove(weapon);
-            wc.WeaponLevel++;
             weapon.SetActive(true);
         }
         else if (GameManager.instance.currentWeapons.Contains(weapon))

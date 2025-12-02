@@ -199,33 +199,9 @@ public class GameManager : MonoBehaviour
         weaponUIScript.descriptions[1].text = wc1.description;
         weaponUIScript.descriptions[2].text = wc2.description;
 
-        // Set names
-        Debug.Log("Weapon levels: " + wc0.WeaponLevel +" "+ wc1.WeaponLevel + wc2.WeaponLevel);
-        if (wc0.WeaponLevel == 0)
-        {
-            weaponUIScript.names[0].text = wc0.name;
-        }
-        else
-        {
-            weaponUIScript.names[0].text = wc0.name + " " + wc0.WeaponLevel;
-        }
-        
-        if (wc1.WeaponLevel == 0)
-        {
-            weaponUIScript.names[1].text = wc1.name;
-        }
-        else
-        {
-            weaponUIScript.names[1].text = wc1.name + " " + wc1.WeaponLevel;
-        }
-        if (wc2.WeaponLevel == 0)
-        {
-            weaponUIScript.names[2].text = wc2.name;
-        }
-        else
-        {
-            weaponUIScript.names[2].text = wc2.name + " " + wc2.WeaponLevel;
-        }
+        weaponUIScript.names[0].text = GetWeaponDisplayName(wc0);
+        weaponUIScript.names[1].text = GetWeaponDisplayName(wc1);
+        weaponUIScript.names[2].text = GetWeaponDisplayName(wc2);
     }
 
     public void ShowStarterChoices()
@@ -266,33 +242,21 @@ public class GameManager : MonoBehaviour
 
         // Set names
         Debug.Log("Weapon levels: " + wc0.WeaponLevel +" "+ wc1.WeaponLevel + wc2.WeaponLevel);
-        if (wc0.WeaponLevel == 0)
-        {
-            weaponUIScript.names[0].text = wc0.name;
-        }
-        else
-        {
-            weaponUIScript.names[0].text = wc0.name + " " + wc0.WeaponLevel;
-        }
+        weaponUIScript.names[0].text = wc0.name;
+        weaponUIScript.names[1].text =wc1.name;
+        weaponUIScript.names[2].text = wc2.name;
         
-        if (wc1.WeaponLevel == 0)
-        {
-            weaponUIScript.names[1].text = wc1.name;
-        }
+    }
+    
+    string GetWeaponDisplayName(WeaponsController weapon)
+    {
+        if (weapon.WeaponLevel == 1)
+            return weapon.name;
         else
-        {
-            weaponUIScript.names[1].text = wc1.name + " " + wc1.WeaponLevel;
-        }
-        if (wc2.WeaponLevel == 0)
-        {
-            weaponUIScript.names[2].text = wc2.name;
-        }
-        else
-        {
-            weaponUIScript.names[2].text = wc2.name + " " + wc2.WeaponLevel;
-        }
+            return weapon.name + " " + (weapon.WeaponLevel + 1);
     }
 
+    [ContextMenu("Win")]
     public void Win()
     {
         winScreen.SetActive(true);
@@ -301,6 +265,7 @@ public class GameManager : MonoBehaviour
         inventoryUI.gameObject.SetActive(false);
     }
 
+    [ContextMenu("Lose")]
     public void Lose()
     {
         loseScreen.SetActive(true);

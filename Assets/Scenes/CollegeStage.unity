@@ -23326,7 +23326,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
   projectilePrefabs:
   - {fileID: 6404903388580849127, guid: c0df8374939ee46baa970896427a2f40, type: 3}
@@ -23703,7 +23703,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.1
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
 --- !u!212 &453316578
 SpriteRenderer:
@@ -24479,7 +24479,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.1
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
 --- !u!212 &646999744
 SpriteRenderer:
@@ -25054,7 +25054,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.25
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
 --- !u!212 &898795711
 SpriteRenderer:
@@ -25941,7 +25941,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 1
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
 --- !u!212 &1113100463
 SpriteRenderer:
@@ -26301,7 +26301,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: WeaponLevel
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: description
@@ -26385,7 +26385,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.5
-  WeaponLevel: 0
+  WeaponLevel: 1
   damageUP: 5
 --- !u!212 &1307603606
 SpriteRenderer:
