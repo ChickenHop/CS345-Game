@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     public GameObject loseScreen;
     public GameObject Statement;
     public GameObject Timer;
+    public GameObject PauseScreen;
     void Awake()
     {
         if (instance == null)
@@ -54,7 +55,11 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.Escape) && !isPaused)
+        {
+            PauseScreen.SetActive(true);
+            Pause();
+        }
     }
 
     [ContextMenu("Pause")]
@@ -69,8 +74,10 @@ public class GameManager : MonoBehaviour
     public void Resume(){
         isPaused = false;
         Time.timeScale = 1;
+        PauseScreen.SetActive(false);
         Timer.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked;
+        
     }
 
     public void addExp(float amount)
