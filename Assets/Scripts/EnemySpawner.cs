@@ -70,12 +70,14 @@ public class EnemySpawner : MonoBehaviour
         // Unlock enemy 3 at 2:30 (150 seconds)
         if (!enemy3Unlocked && totalElapsedTime >= 150f)
         {
+            Debug.Log("Mid unlocked");
             enemy3Unlocked = true;
         }
 
         // Unlock enemy 4 at 4:00 (240 seconds)
         if (!enemy4Unlocked && totalElapsedTime >= 240f)
         {
+            Debug.Log("Final unlocked");
             enemy4Unlocked = true;
         }
     }

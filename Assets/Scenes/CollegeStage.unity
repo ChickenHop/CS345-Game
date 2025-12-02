@@ -23460,13 +23460,14 @@ MonoBehaviour:
   scale: 1
   delayBetweenSpawns: 0
   WeaponLevel: 1
-  damageUP: 5
+  damageUP: 4
   projectilePrefabs:
   - {fileID: 6404903388580849127, guid: c0df8374939ee46baa970896427a2f40, type: 3}
   - {fileID: 799455326581608122, guid: 9ea72581e7d03430e97a42f790a7b5af, type: 3}
   - {fileID: 1147397112172767671, guid: 5c18cd88d2b2647c58d943fcf30da3b6, type: 3}
   - {fileID: 4154974368427219165, guid: bd3d371475e5a42fb931c812ea388b6c, type: 3}
   spreadAngle: 30
+  clip: {fileID: 8300000, guid: 443ee15c6ec584ff8882a921f36712bc, type: 3}
 --- !u!212 &305805318
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -23838,7 +23839,8 @@ MonoBehaviour:
   scale: 1
   delayBetweenSpawns: 0.1
   WeaponLevel: 1
-  damageUP: 5
+  damageUP: 4
+  clip: {fileID: 8300000, guid: e74f97f80c8394f0d963ba8bbcfedc52, type: 3}
 --- !u!212 &453316578
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -24614,7 +24616,7 @@ MonoBehaviour:
   scale: 1
   delayBetweenSpawns: 0.1
   WeaponLevel: 1
-  damageUP: 5
+  damageUP: 4
 --- !u!212 &646999744
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -26153,7 +26155,7 @@ MonoBehaviour:
   scale: 1
   delayBetweenSpawns: 1
   WeaponLevel: 1
-  damageUP: 5
+  damageUP: 6
 --- !u!212 &1113100463
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -26508,7 +26510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: damageUP
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: WeaponLevel
@@ -26597,7 +26599,7 @@ MonoBehaviour:
   scale: 1
   delayBetweenSpawns: 0.5
   WeaponLevel: 1
-  damageUP: 5
+  damageUP: 10
 --- !u!212 &1307603606
 SpriteRenderer:
   m_ObjectHideFlags: 0

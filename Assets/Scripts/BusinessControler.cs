@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BusinessControler : WeaponsController
 {
+    public AudioClip clip;
     protected override void Start()
     {
         base.Start();
@@ -19,6 +20,7 @@ public class BusinessControler : WeaponsController
     protected override void Attack()
     {
         base.Attack();
+        AudioManager.instance.PlaySound(clip,1f);
         StartSpawning();
         attacking = false;
         Debug.Log("attacking finished " + attacking);

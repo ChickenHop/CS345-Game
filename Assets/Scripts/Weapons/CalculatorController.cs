@@ -6,6 +6,7 @@ public class CalculatorController : WeaponsController
     private const string EnemyTag = "Enemy";
     private Transform targetEnemy;
     public float spreadAngle = 30f;
+    public AudioClip clip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
@@ -60,6 +61,7 @@ public class CalculatorController : WeaponsController
     protected override void Attack()
     {
         base.Attack();
+        AudioManager.instance.PlaySound(clip,1f);
         SpawnObjects();
     }
     private Transform FindNearestEnemyTransform()

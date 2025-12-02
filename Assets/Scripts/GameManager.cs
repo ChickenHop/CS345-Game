@@ -206,9 +206,9 @@ public class GameManager : MonoBehaviour
         weaponUIScript.descriptions[1].text = wc1.description;
         weaponUIScript.descriptions[2].text = wc2.description;
 
-        weaponUIScript.names[0].text = GetWeaponDisplayName(wc0);
-        weaponUIScript.names[1].text = GetWeaponDisplayName(wc1);
-        weaponUIScript.names[2].text = GetWeaponDisplayName(wc2);
+        weaponUIScript.names[0].text = GetWeaponDisplayName(wc0,choices[0]);
+        weaponUIScript.names[1].text = GetWeaponDisplayName(wc1,choices[1]);
+        weaponUIScript.names[2].text = GetWeaponDisplayName(wc2,choices[2]);
     }
 
     public void ShowStarterChoices()
@@ -255,9 +255,9 @@ public class GameManager : MonoBehaviour
         
     }
     
-    string GetWeaponDisplayName(WeaponsController weapon)
+    string GetWeaponDisplayName(WeaponsController weapon, GameObject obj)
     {
-        if (weapon.WeaponLevel == 1)
+        if (weapon.WeaponLevel == 1 && !currentWeapons.Contains(obj))
             return weapon.name;
         else
             return weapon.name + " " + (weapon.WeaponLevel + 1);

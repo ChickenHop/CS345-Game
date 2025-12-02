@@ -136,7 +136,7 @@ MonoBehaviour:
   pierce: 0
   enemiesHit: 0
   speed: 0
-  destroyAfterSeconds: 5
+  destroyAfterSeconds: 10
   clip: {fileID: 8300000, guid: fe7da4c087ae0400ab42df1fbc751789, type: 3}
   chemBottle: {fileID: 8122686020059512971}
   spillCollider: {fileID: 983430926112881368}
