@@ -72,10 +72,15 @@ public class ChemBottleBehavior : ProjectileBehavior
     {
         if (other.CompareTag("Enemy"))
         {
+            EnemyEntity entity = other.GetComponent<EnemyEntity>();
+            if (entity != null)
+            {
+                Debug.Log("Damage: " + damage);
+                entity.TakeDamage(damage);
+            }
             // Only start the coroutine if it's not already running
             if (damageCoroutine == null)
             {
-                EnemyEntity entity = other.GetComponent<EnemyEntity>();
                 if (entity != null)
                 {
                     // Pass the target entity and start the timed damage sequence

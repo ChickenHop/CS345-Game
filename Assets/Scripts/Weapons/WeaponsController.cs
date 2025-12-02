@@ -18,7 +18,7 @@ public abstract class WeaponsController : MonoBehaviour
     [SerializeField] protected bool attacking = false;
     public float scale; //how big weapon is
     public float delayBetweenSpawns;
-    protected int WeaponLevel=1;
+    public int WeaponLevel;
     public int damageUP; //how much damage added on level up
     
 

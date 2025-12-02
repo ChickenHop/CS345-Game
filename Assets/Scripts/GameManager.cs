@@ -105,18 +105,47 @@ public class GameManager : MonoBehaviour
 
     public void ShowWeaponChoices()
     {
+        Statement.SetActive(true);
+        StatementUI statementUI = Statement.GetComponent<StatementUI>();
+        statementUI.setText("Take a new class");
         weaponUIScript.gameObject.SetActive(true);
 
+        // Use existing lists directly without creating new ones
         List<GameObject> choices = new List<GameObject>();
-        List<GameObject> ownedWeapons = new List<GameObject>(currentWeapons);
 
         while (choices.Count < 3)
         {
-            // 50% chance to offer upgrade for a weapon you already have
-            if (ownedWeapons.Count > 0 && UnityEngine.Random.value < 0.5f)
+            if (currentWeapons.Count >= 4)
             {
-                int index = UnityEngine.Random.Range(0, ownedWeapons.Count);
-                GameObject upgradeWeapon = ownedWeapons[index];
+                // Get all current weapons that aren't already in choices
+                List<GameObject> availableUpgrades = new List<GameObject>();
+                foreach (GameObject weapon in currentWeapons)
+                {
+                    if (!choices.Contains(weapon))
+                    {
+                        availableUpgrades.Add(weapon);
+                    }
+                }
+        
+                if (availableUpgrades.Count > 0)
+                {
+                    int index = UnityEngine.Random.Range(0, availableUpgrades.Count);
+                    GameObject upgradeWeapon = availableUpgrades[index];
+                    choices.Add(upgradeWeapon);
+                }
+                else
+                {
+                    // If all current weapons are already in choices, we can't add more
+                    break;
+                }
+        
+                continue; // Skip the rest of the loop - don't show weapon pool weapons
+            }
+            // 50% chance to offer upgrade for a weapon you already have
+            if (currentWeapons.Count > 0 && UnityEngine.Random.value < 0.5f)
+            {
+                int index = UnityEngine.Random.Range(0, currentWeapons.Count);
+                GameObject upgradeWeapon = currentWeapons[index];
 
                 if (!choices.Contains(upgradeWeapon))
                 {
@@ -125,22 +154,33 @@ public class GameManager : MonoBehaviour
                 }
             }
 
-            // pick new weapon
-            if (weaponPool.Count == 0)
+            // pick new weapon from existing weaponPool
+            // Create a copy of weaponPool to work with without modifying original
+            List<GameObject> availableWeapons = new List<GameObject>(weaponPool);
+    
+            if (availableWeapons.Count == 0)
                 break;
 
-            int rand = UnityEngine.Random.Range(0, weaponPool.Count);
-            GameObject randomWeapon = weaponPool[rand];
-            weaponPool.RemoveAt(rand);
-
-            if (!choices.Contains(randomWeapon))
-                choices.Add(randomWeapon);
-        }
-
-        // In case weaponPool is small
-        while (choices.Count < 3)
-        {
-            choices.Add(weaponPool[UnityEngine.Random.Range(0, weaponPool.Count)]);
+            // Remove weapons that are already in choices from the available pool
+            foreach (GameObject weapon in choices)
+            {
+                availableWeapons.Remove(weapon);
+            }
+    
+            if (availableWeapons.Count > 0)
+            {
+                int rand = UnityEngine.Random.Range(0, availableWeapons.Count);
+                GameObject randomWeapon = availableWeapons[rand];
+        
+                if (!choices.Contains(randomWeapon))
+                {
+                    choices.Add(randomWeapon);
+                    continue;
+                }
+            }
+    
+            // If we get here, break to avoid infinite loop
+            break;
         }
 
         // Assign chosen weapons to the UI
@@ -160,13 +200,39 @@ public class GameManager : MonoBehaviour
         weaponUIScript.descriptions[2].text = wc2.description;
 
         // Set names
-        weaponUIScript.names[0].text = wc0.name;
-        weaponUIScript.names[1].text = wc1.name;
-        weaponUIScript.names[2].text = wc2.name;
+        Debug.Log("Weapon levels: " + wc0.WeaponLevel +" "+ wc1.WeaponLevel + wc2.WeaponLevel);
+        if (wc0.WeaponLevel == 0)
+        {
+            weaponUIScript.names[0].text = wc0.name;
+        }
+        else
+        {
+            weaponUIScript.names[0].text = wc0.name + " " + wc0.WeaponLevel;
+        }
+        
+        if (wc1.WeaponLevel == 0)
+        {
+            weaponUIScript.names[1].text = wc1.name;
+        }
+        else
+        {
+            weaponUIScript.names[1].text = wc1.name + " " + wc1.WeaponLevel;
+        }
+        if (wc2.WeaponLevel == 0)
+        {
+            weaponUIScript.names[2].text = wc2.name;
+        }
+        else
+        {
+            weaponUIScript.names[2].text = wc2.name + " " + wc2.WeaponLevel;
+        }
     }
 
     public void ShowStarterChoices()
     {
+        Statement.SetActive(true);
+        StatementUI statementUI = Statement.GetComponent<StatementUI>();
+        statementUI.setText("Pick your Major");
         Random random = new Random();
         HashSet<int> uniqueNumbers = new HashSet<int>();
         int count = 3;
@@ -199,9 +265,32 @@ public class GameManager : MonoBehaviour
         weaponUIScript.descriptions[2].text = wc2.description;
 
         // Set names
-        weaponUIScript.names[0].text = wc0.name;
-        weaponUIScript.names[1].text = wc1.name;
-        weaponUIScript.names[2].text = wc2.name;
+        Debug.Log("Weapon levels: " + wc0.WeaponLevel +" "+ wc1.WeaponLevel + wc2.WeaponLevel);
+        if (wc0.WeaponLevel == 0)
+        {
+            weaponUIScript.names[0].text = wc0.name;
+        }
+        else
+        {
+            weaponUIScript.names[0].text = wc0.name + " " + wc0.WeaponLevel;
+        }
+        
+        if (wc1.WeaponLevel == 0)
+        {
+            weaponUIScript.names[1].text = wc1.name;
+        }
+        else
+        {
+            weaponUIScript.names[1].text = wc1.name + " " + wc1.WeaponLevel;
+        }
+        if (wc2.WeaponLevel == 0)
+        {
+            weaponUIScript.names[2].text = wc2.name;
+        }
+        else
+        {
+            weaponUIScript.names[2].text = wc2.name + " " + wc2.WeaponLevel;
+        }
     }
 
     public void Win()

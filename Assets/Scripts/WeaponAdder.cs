@@ -26,6 +26,11 @@ public class WeaponAdder : MonoBehaviour
         weapon = obj;
         Debug.Log("Name " + obj.name);
     }
+
+    void OnDisable()
+    {
+        weapon = null;
+    }
     
     [ContextMenu("Add")]
     public void addWeaponToInventory()
@@ -35,9 +40,10 @@ public class WeaponAdder : MonoBehaviour
         Sprite sprite = weapon.GetComponent<SpriteRenderer>().sprite;
         inventoryUI.setWeaponImage(wc.icon);
         if (GameManager.instance.weaponPool.Contains(weapon))
-        {
-            GameManager.instance.weaponPool.Remove(weapon);
+        {   
             GameManager.instance.currentWeapons.Add(weapon);
+            GameManager.instance.weaponPool.Remove(weapon);
+            wc.WeaponLevel++;
             weapon.SetActive(true);
         }
         else if (GameManager.instance.currentWeapons.Contains(weapon))

@@ -23315,7 +23315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CalculatorController
   prefab: {fileID: 296766403773059838, guid: cfc6a70bb8efa4100b398ea106c162ad, type: 3}
-  damage: 200
+  damage: 3
   speed: 3
   cooldownDuration: 3
   pierce: 1
@@ -23326,6 +23326,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0
+  WeaponLevel: 0
   damageUP: 5
   projectilePrefabs:
   - {fileID: 6404903388580849127, guid: c0df8374939ee46baa970896427a2f40, type: 3}
@@ -23702,6 +23703,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.1
+  WeaponLevel: 0
   damageUP: 5
 --- !u!212 &453316578
 SpriteRenderer:
@@ -24477,6 +24479,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.1
+  WeaponLevel: 0
   damageUP: 5
 --- !u!212 &646999744
 SpriteRenderer:
@@ -25040,17 +25043,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
   prefab: {fileID: 7556387646221544268, guid: 7c6b392beb4e24d7bbcdf6ebdace57ca, type: 3}
-  damage: 1000
+  damage: 10
   speed: 4
   cooldownDuration: 2
   pierce: 1
   description: Create drones that home in on enemies
-  name: Engineering
+  name: Enginering
   icon: {fileID: 21300000, guid: 147ca3d9484fa4184820df28d2b1644f, type: 3}
   amount: 1
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.25
+  WeaponLevel: 0
   damageUP: 5
 --- !u!212 &898795711
 SpriteRenderer:
@@ -25493,7 +25497,7 @@ MonoBehaviour:
     m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 1
     m_MaxSize: 40
     m_Alignment: 1
     m_AlignByGeometry: 0
@@ -25931,12 +25935,13 @@ MonoBehaviour:
   cooldownDuration: 5
   pierce: 0
   description: Throw bottles of chemicals to create spills that damage enemies
-  name: Chemistery
+  name: Chem
   icon: {fileID: 21300000, guid: cdcbd73f4123d4ca1967e99ce407ba28, type: 3}
   amount: 1
   attacking: 0
   scale: 1
   delayBetweenSpawns: 1
+  WeaponLevel: 0
   damageUP: 5
 --- !u!212 &1113100463
 SpriteRenderer:
@@ -26007,6 +26012,7 @@ GameObject:
   - component: {fileID: 1175485794}
   - component: {fileID: 1175485796}
   - component: {fileID: 1175485795}
+  - component: {fileID: 1175485797}
   m_Layer: 5
   m_Name: Statement
   m_TagString: Untagged
@@ -26132,6 +26138,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1175485793}
   m_CullTransparentMesh: 1
+--- !u!114 &1175485797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175485793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f476c9a8bac34b84aa2a18496f3211e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  word: {fileID: 1175485795}
 --- !u!1 &1256006700
 GameObject:
   m_ObjectHideFlags: 0
@@ -26281,6 +26300,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
+      propertyPath: WeaponLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: description
       value: Don't forget to take a shower next time
       objectReference: {fileID: 0}
@@ -26351,7 +26374,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BookController
   prefab: {fileID: 4134068551273362361, guid: 605a9d39dba39485987469c4b3539f02, type: 3}
-  damage: 100
+  damage: 20
   speed: 1
   cooldownDuration: 2
   pierce: 3
@@ -26362,6 +26385,7 @@ MonoBehaviour:
   attacking: 0
   scale: 1
   delayBetweenSpawns: 0.5
+  WeaponLevel: 0
   damageUP: 5
 --- !u!212 &1307603606
 SpriteRenderer:
@@ -26483,7 +26507,7 @@ MonoBehaviour:
     m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 1
     m_MaxSize: 40
     m_Alignment: 1
     m_AlignByGeometry: 0
@@ -30843,7 +30867,7 @@ MonoBehaviour:
     m_FontSize: 16
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 1
     m_MaxSize: 40
     m_Alignment: 1
     m_AlignByGeometry: 0

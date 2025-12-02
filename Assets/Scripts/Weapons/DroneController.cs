@@ -20,7 +20,7 @@ public class DroneController : WeaponsController
     public override void BecomeMajor()
     {
         base.BecomeMajor();
-        damage = (int)(damage * 1.5);
+        damage = (int)(damage * 2);
         amount = (int)(amount * 2);
         cooldownDuration = cooldownDuration * 0.75f;
     }

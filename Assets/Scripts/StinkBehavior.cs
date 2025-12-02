@@ -24,14 +24,22 @@ public class StinkBehavior : WeaponsController
     {
         if (other.CompareTag("Enemy"))
         {
-            // Only start the coroutine if it's not already running
-            if (damageCoroutine == null)
+            if (other.CompareTag("Enemy"))
             {
                 EnemyEntity entity = other.GetComponent<EnemyEntity>();
                 if (entity != null)
                 {
-                    // Pass the target entity and start the timed damage sequence
-                    damageCoroutine = StartCoroutine(DealDamageOverTime(entity));
+                    Debug.Log("Damage: " + damage);
+                    entity.TakeDamage(damage);
+                }
+                // Only start the coroutine if it's not already running
+                if (damageCoroutine == null)
+                {
+                    if (entity != null)
+                    {
+                        // Pass the target entity and start the timed damage sequence
+                        damageCoroutine = StartCoroutine(DealDamageOverTime(entity));
+                    }
                 }
             }
         }
@@ -75,7 +83,7 @@ public class StinkBehavior : WeaponsController
     public override void BecomeMajor()
     {
         base.BecomeMajor();
-        damage = (int)(damage * 1.5);
+        damage = (int)(damage * 2);
         scale = scale * 2;
         transform.localScale = new Vector3(scale, scale, scale);
         damageTickRate = damageTickRate * 0.75f;

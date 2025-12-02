@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5cf459b490709546a40778d1f35e137, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyEntity
-  health: 10
+  health: 50
   friction: 0.15
   moveSpeed: 2
   opponentTag: Player
