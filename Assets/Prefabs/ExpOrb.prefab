@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 482c652132bf6394d8edd743d85f4aa6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpOrb
-  xpValue: 10
+  xpValue: 5
 --- !u!58 &-8386040504353804149
 CircleCollider2D:
   m_ObjectHideFlags: 0
