@@ -23473,8 +23473,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CalculatorController
   prefab: {fileID: 296766403773059838, guid: cfc6a70bb8efa4100b398ea106c162ad, type: 3}
   damage: 3
-  speed: 3
-  cooldownDuration: 3
+  speed: 4
+  cooldownDuration: 2
   pierce: 1
   description: Fire a burst of different operations at enemies.
   name: Math
@@ -25281,7 +25281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DroneController
   prefab: {fileID: 7556387646221544268, guid: 7c6b392beb4e24d7bbcdf6ebdace57ca, type: 3}
   damage: 10
-  speed: 4
+  speed: 7
   cooldownDuration: 2
   pierce: 1
   description: Create drones that home in on enemies
@@ -26170,7 +26170,7 @@ MonoBehaviour:
   prefab: {fileID: 3557849817502246524, guid: b78f32f4889bd4a78999c607b4f951c0, type: 3}
   damage: 10
   speed: 10
-  cooldownDuration: 5
+  cooldownDuration: 4
   pierce: 0
   description: Throw bottles of chemicals to create spills that damage enemies
   name: Chem
@@ -26614,7 +26614,7 @@ MonoBehaviour:
   prefab: {fileID: 4134068551273362361, guid: 605a9d39dba39485987469c4b3539f02, type: 3}
   damage: 20
   speed: 1
-  cooldownDuration: 2
+  cooldownDuration: 2.5
   pierce: 3
   description: 'Give your enemies head trama '
   name: English

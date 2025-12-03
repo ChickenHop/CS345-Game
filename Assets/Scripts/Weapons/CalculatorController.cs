@@ -56,13 +56,13 @@ public class CalculatorController : WeaponsController
 
             currentAngle += angleStep; // Move to the next angle in the spread
         }
-        attacking = false;
     }
     protected override void Attack()
     {
         base.Attack();
         AudioManager.instance.PlaySound(clip,1f);
         SpawnObjects();
+        attacking = false;
     }
     private Transform FindNearestEnemyTransform()
     {
@@ -99,7 +99,6 @@ public class CalculatorController : WeaponsController
         if (WeaponLevel % 2 == 0)
         {
             cooldownDuration = cooldownDuration * 0.9f;
-            
         }
 
         if (WeaponLevel % 3 == 0)

@@ -28,6 +28,8 @@ public class ChemBottleController : WeaponsController
     {
         base.LevelUpWeapon();
         damage += damageUP;
+        scale += .1f;
+        transform.localScale = new Vector3(scale, scale, scale);
         if (WeaponLevel % 2 == 0)
         {
             cooldownDuration = cooldownDuration * 0.9f;

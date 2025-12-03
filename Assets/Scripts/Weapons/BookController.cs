@@ -30,6 +30,8 @@ public class BookController : WeaponsController
     {
         base.LevelUpWeapon();
         damage += damageUP;
+        scale += 0.25f;
+        transform.localScale = new Vector3(scale, scale, scale);
         if (WeaponLevel % 2 == 0)
         {
             cooldownDuration = cooldownDuration * 0.9f;
@@ -38,8 +40,6 @@ public class BookController : WeaponsController
         if (WeaponLevel % 3 == 0)
         {
             pierce += 3;
-            scale++;
-            transform.localScale = new Vector3(scale, scale, scale);
         }
 
         if (WeaponLevel % 4 == 0)

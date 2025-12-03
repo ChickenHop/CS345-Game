@@ -92,16 +92,12 @@ public class StinkBehavior : WeaponsController
     {
         base.LevelUpWeapon();
         damage += damageUP;
+        scale += 0.25f;
+        transform.localScale = new Vector3(scale, scale, scale);
         if (WeaponLevel % 2 == 0)
         {
             damageTickRate = damageTickRate * 0.9f;
             
         }
-        if (WeaponLevel % 4 == 0)
-        {
-            scale++;
-            transform.localScale = new Vector3(scale, scale, scale);
-        }
-        
     }
 }

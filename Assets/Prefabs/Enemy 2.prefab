@@ -227,6 +227,6 @@ MonoBehaviour:
   possibleDrops:
   - {fileID: 7940856578407716516, guid: ab242f80b923be147a50257288920802, type: 3}
   - {fileID: 7913729782548248855, guid: 66ed578ec3aa8e9498a1bc569806890f, type: 3}
-  dropChance: 0.3
+  dropChance: 0.01
   expOrbPrefab: {fileID: 1007018604332336110, guid: 7bce735dd0aba1d44bab3779ad8095e6, type: 3}
   expOrbsToDrop: 1

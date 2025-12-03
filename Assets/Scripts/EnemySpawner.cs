@@ -92,13 +92,13 @@ public class EnemySpawner : MonoBehaviour
     {
         if (enemyPrefabs.Length == 0) return;
         GameObject prefab;
-        if (enemy3Unlocked)
-        {
-            prefab = enemyPrefabs[Random.Range(0, 3)];
-        }
-        else if (enemy4Unlocked)
+        if (enemy4Unlocked)
         {
             prefab = enemyPrefabs[Random.Range(0, 4)];
+        }
+        else if (enemy3Unlocked)
+        {
+            prefab = enemyPrefabs[Random.Range(0, 3)];
         }
         else
         {
