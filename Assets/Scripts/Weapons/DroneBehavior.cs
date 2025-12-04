@@ -37,6 +37,10 @@ public class DroneBehavior : ProjectileBehavior
             
             transform.position += movementDirection * speed * Time.deltaTime;
         }
+        else
+        {
+            FindNearestEnemyTarget();
+        }
         
     }
     
