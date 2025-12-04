@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="55373942-ee83-496b-98dd-e6c5d5c133b4" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Weapons/DroneBehavior.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Weapons/DroneBehavior.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.CS345-Game/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/StinkBehavior.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/StinkBehavior.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -164,7 +165,8 @@
       <workItem from="1764703553620" duration="105000" />
       <workItem from="1764712134121" duration="768000" />
       <workItem from="1764783874682" duration="761000" />
-      <workItem from="1764869450351" duration="19000" />
+      <workItem from="1764869450351" duration="166000" />
+      <workItem from="1764883571656" duration="111000" />
     </task>
     <servers />
   </component>

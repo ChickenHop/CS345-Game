@@ -24,24 +24,22 @@ public class StinkBehavior : WeaponsController
     {
         if (other.CompareTag("Enemy"))
         {
-            if (other.CompareTag("Enemy"))
+            EnemyEntity entity = other.GetComponent<EnemyEntity>();
+            if (entity != null)
             {
-                EnemyEntity entity = other.GetComponent<EnemyEntity>();
+                Debug.Log("Damage: " + damage);
+                entity.TakeDamage(damage);
+            }
+                // Only start the coroutine if it's not already running
+            if (damageCoroutine == null)
+            {
                 if (entity != null)
                 {
-                    Debug.Log("Damage: " + damage);
-                    entity.TakeDamage(damage);
-                }
-                // Only start the coroutine if it's not already running
-                if (damageCoroutine == null)
-                {
-                    if (entity != null)
-                    {
-                        // Pass the target entity and start the timed damage sequence
-                        damageCoroutine = StartCoroutine(DealDamageOverTime(entity));
-                    }
+                    // Pass the target entity and start the timed damage sequence
+                    damageCoroutine = StartCoroutine(DealDamageOverTime(entity));
                 }
             }
+            
         }
     }
     

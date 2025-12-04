@@ -80,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 3
   m_Sprite: {fileID: -1832087888947244363, guid: ee04d7c577e2b4a63b967270459b37f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -157,4 +157,3 @@ MonoBehaviour:
   destroyAfterSeconds: 4
   damageModifier: 2
   prieceModifier: 1
-  clip: {fileID: 8300000, guid: 443ee15c6ec584ff8882a921f36712bc, type: 3}
