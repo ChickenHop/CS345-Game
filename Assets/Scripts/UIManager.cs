@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     public bool isMainMenu = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,10 +17,19 @@ public class UIManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
+
     public void toGameScene()
     {
         SceneManager.LoadScene("CollegeStage");
     }
+
+    public void closeGame()
+    {
+        Application.Quit();
+    }
 }
+    
+
+

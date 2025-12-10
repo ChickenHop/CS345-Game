@@ -263,6 +263,11 @@ public class GameManager : MonoBehaviour
             return weapon.name + " " + (weapon.WeaponLevel + 1);
     }
 
+    public void ToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
     [ContextMenu("Win")]
     public void Win()
     {
