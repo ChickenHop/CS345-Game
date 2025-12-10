@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,21 +32,38 @@ public class EnemyEntity : Entity
     }
 
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    // private void OnCollisionEnter2D(Collision2D collision)
+    // {
+    //     if (collision.collider.CompareTag("Player"))
+    //     {
+    //         TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
+    //     }
+    // }
+    //
+    // private void OnCollisionStay2D(Collision2D collision)
+    // {
+    //     if (collision.collider.CompareTag("Player"))
+    //     {
+    //         TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
+    //     }
+    // }
+    
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.collider.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
-            TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
+            TryAttackPlayer(collision.GetComponent<PlayerEntity>());
         }
     }
 
-    private void OnCollisionStay2D(Collision2D collision)
+    void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.collider.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
-            TryAttackPlayer(collision.collider.GetComponent<PlayerEntity>());
+            TryAttackPlayer(collision.GetComponent<PlayerEntity>());
         }
     }
+    
 
     private void TryAttackPlayer(PlayerEntity player)
     {
