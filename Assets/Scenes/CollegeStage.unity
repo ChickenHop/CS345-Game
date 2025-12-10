@@ -24632,7 +24632,7 @@ MonoBehaviour:
   speed: 2
   cooldownDuration: 5
   pierce: 2
-  description: Play notes that hurt enemies ears
+  description: Play notes that hurt enemies ears.
   name: Music
   icon: {fileID: 21300000, guid: 6dc66775f568a4ad3bc87fb229c4cf3d, type: 3}
   amount: 5
@@ -25284,7 +25284,7 @@ MonoBehaviour:
   speed: 7
   cooldownDuration: 2
   pierce: 1
-  description: Create drones that home in on enemies
+  description: Create drones that home in on enemies.
   name: Enginering
   icon: {fileID: 21300000, guid: 147ca3d9484fa4184820df28d2b1644f, type: 3}
   amount: 1
@@ -26172,7 +26172,7 @@ MonoBehaviour:
   speed: 10
   cooldownDuration: 4
   pierce: 0
-  description: Throw bottles of chemicals to create spills that damage enemies
+  description: Throw bottles of chemicals to create spills that damage enemies.
   name: Chem
   icon: {fileID: 21300000, guid: cdcbd73f4123d4ca1967e99ce407ba28, type: 3}
   amount: 1
@@ -26527,7 +26527,7 @@ PrefabInstance:
       objectReference: {fileID: 6527285518945232940, guid: dca8fbebe65ed4edaae774d0b37ebcd8, type: 3}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: name
-      value: C.S
+      value: C.S.
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: scale
@@ -26543,7 +26543,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: description
-      value: Don't forget to take a shower next time
+      value: Don't forget to take a shower next time.
       objectReference: {fileID: 0}
     - target: {fileID: 4507414447655836182, guid: 89272dc9b66f74fffb33d715e0c22046, type: 3}
       propertyPath: damageTickRate
@@ -26616,7 +26616,7 @@ MonoBehaviour:
   speed: 1
   cooldownDuration: 2.5
   pierce: 3
-  description: 'Give your enemies head trama '
+  description: Give your enemies head trauma.
   name: English
   icon: {fileID: 21300000, guid: 05463e9aeac354138af91b2330cbdb5e, type: 3}
   amount: 1
@@ -31195,7 +31195,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Pasued
+  m_Text: Paused
 --- !u!222 &1830069155
 CanvasRenderer:
   m_ObjectHideFlags: 0
